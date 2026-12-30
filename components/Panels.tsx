@@ -2,7 +2,7 @@
 
 import { Dialog, type Origin } from "./Dialog";
 import { Gallery } from "./Gallery";
-import { bio, categories, cooking, coursework, facts, hiking } from "@/content/about";
+import { bio, categories, cooking, coursework, facts, hiking, trailLog } from "@/content/about";
 import { sceneArt } from "@/content/scenes";
 import { profile, stops, tracks, type Entry } from "@/content/stops";
 
@@ -119,8 +119,12 @@ export function CardModal({
 
 /** About Me categories: coursework list, hiking gallery, cooking gallery. */
 export function AboutModal({
-  open, onClose, index, origin, onGo,
-}: { open: boolean; onClose: () => void; index: number; origin: Origin; onGo: (k: number) => void }) {
+  open, onClose, index, origin, onGo, photo, onPhoto,
+}: {
+  open: boolean; onClose: () => void; index: number; origin: Origin; onGo: (k: number) => void;
+  /** Selected photo per gallery (hiking, cooking), kept by the parent so it survives card changes. */
+  photo: [number, number]; onPhoto: (gallery: 0 | 1, i: number) => void;
+}) {
   const n = categories.length;
   const k = ((index % n) + n) % n;
   const c = categories[k];
@@ -141,8 +145,20 @@ export function AboutModal({
           </ul>
         </section>
       ))}
-      {k === 1 && <Gallery key="hiking" photos={hiking} folder="hiking" />}
-      {k === 2 && <Gallery key="cooking" photos={cooking} captions={false} folder="cooking" />}
+      {k === 1 && (
+        <>
+          <Gallery key="hiking" photos={hiking} index={photo[0]} onIndex={(i) => onPhoto(0, i)} label="Hiking photos" />
+          <details className="triplog">
+            <summary>My trail log</summary>
+            <ul>
+              {trailLog.map((t) => (
+                <li key={t.place}><b>{t.place}</b>{t.region ? <span>{t.region}</span> : null}</li>
+              ))}
+            </ul>
+          </details>
+        </>
+      )}
+      {k === 2 && <Gallery key="cooking" photos={cooking} index={photo[1]} onIndex={(i) => onPhoto(1, i)} label="Cooking photos" />}
       <div className="bar bottom">
         <button onClick={() => onGo(k - 1)}>← {categories[(k + n - 1) % n].title}</button>
         <button onClick={() => onGo(k + 1)}>{categories[(k + 1) % n].title} →</button>

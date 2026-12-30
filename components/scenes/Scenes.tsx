@@ -93,10 +93,10 @@ export function ExperienceHot({ onHotspot }: SceneProps) {
   const card = (k: number) => (el: Element) => onHotspot({ kind: "card", k }, el);
   return (
     <svg {...hotSvg}>
-      <Board x={150} accent="#d03027" title="CAPITAL ONE" label="Capital One" icon={iconC1} onActivate={card(0)} />
-      <Board x={1190} accent="#4b8fd9" title="IBM" label="IBM" icon={iconIBM} onActivate={card(1)} />
-      <Board x={1355} accent="#3a6fd0" title="UB RESEARCH" label="UB Research" icon={iconUB} onActivate={card(2)} />
-      <Board x={1520} accent="#2f7a5f" title="CS TA" label="CS Teaching Assistant" icon={iconTA} onActivate={card(3)} />
+      <Board x={215} accent="#d03027" title="CAPITAL ONE" label="Capital One" icon={iconC1} onActivate={card(0)} />
+      <Board x={1170} accent="#4b8fd9" title="IBM" label="IBM" icon={iconIBM} onActivate={card(1)} />
+      <Board x={1320} accent="#3a6fd0" title="UB RESEARCH" label="UB Research" icon={iconUB} onActivate={card(2)} />
+      <Board x={1470} accent="#2f7a5f" title="CS TA" label="CS Teaching Assistant" icon={iconTA} onActivate={card(3)} />
     </svg>
   );
 }
@@ -142,7 +142,7 @@ export function AboutHot({ onHotspot }: SceneProps) {
         <g transform="translate(46 0)"><rect x="-4" y="-62" width="46" height="60" rx="14" fill="#d37947" /><rect x="6" y="-34" width="26" height="22" rx="6" fill="#ed9b62" /><path d="M10 -62Q22 -86 34 -62" fill="none" strokeWidth="5" /></g>
       </Stand>
       {/* Cooking: a stove, a pot and steam */}
-      <Stand x={1545} base={832} label="Cooking" onActivate={card(2)}>
+      <Stand x={1485} base={832} label="Cooking" onActivate={card(2)}>
         <rect x="-52" y="-70" width="104" height="70" rx="10" fill="#6592df" /><circle cx="-26" cy="-46" r="7" fill={CREAM} strokeWidth="3" /><circle cx="0" cy="-46" r="7" fill={CREAM} strokeWidth="3" />
         <rect x="-44" y="-124" width="88" height="56" rx="12" fill="#d05d64" /><path d="M-48 -112H48" strokeWidth="6" />
         <path d="M-44 -118H-62M44 -118H62" strokeWidth="6" />
@@ -172,9 +172,9 @@ export function ContactHot({ onHotspot }: SceneProps) {
   const open = (href: string, newTab = true) => (el: Element) => onHotspot({ kind: "link", href, newTab }, el);
   return (
     <svg {...hotSvg}>
-      <Post x={110} label="Email" color="#d05d64" onActivate={open(`mailto:${profile.email}`, false)} glyph={<g><rect x="-34" y="-168" width="68" height="46" rx="6" fill="#fff6da" /><path d="M-34 -166L0 -140L34 -166" strokeWidth="4" /></g>} />
-      <Post x={270} label="LinkedIn" color="#2f6db3" onActivate={open(profile.linkedin)} glyph={glyphText("in", 56)} />
-      <g transform="translate(450 790)">
+      <Post x={165} label="Email" color="#d05d64" onActivate={open(`mailto:${profile.email}`, false)} glyph={<g><rect x="-34" y="-168" width="68" height="46" rx="6" fill="#fff6da" /><path d="M-34 -166L0 -140L34 -166" strokeWidth="4" /></g>} />
+      <Post x={305} label="LinkedIn" color="#2f6db3" onActivate={open(profile.linkedin)} glyph={glyphText("in", 56)} />
+      <g transform="translate(470 790) scale(0.85 1)">
         <Hot label="Waterfront bench" bounds={[-135, -205, 270, 205]} onActivate={(el) => onHotspot({ kind: "bench" }, el)}>
           <ellipse rx="125" ry="7" fill="#16133a" opacity=".3" stroke="none" />
           <path d="M-100 0V-96M100 0V-96" strokeWidth="14" stroke={C.ink} /><path d="M-100 0V-96M100 0V-96" strokeWidth="7" stroke="#8a93b8" />
@@ -182,9 +182,9 @@ export function ContactHot({ onHotspot }: SceneProps) {
           <rect x="-116" y="-196" width="232" height="14" rx="6" fill="#ffc477" /><rect x="-116" y="-172" width="232" height="14" rx="6" fill="#ffc477" /><path d="M-100 -196V-117M100 -196V-117" strokeWidth="9" stroke="#8a93b8" />
         </Hot>
       </g>
-      <Post x={1190} label="GitHub" color="#3a3d52" onActivate={open(profile.github)} glyph={glyphText("</>", 36)} />
-      <Post x={1355} label="Résumé" color="#e79775" onActivate={open(profile.resume)} glyph={<g><rect x="-26" y="-170" width="52" height="64" rx="5" fill="#fff6da" /><path d="M-16 -154H16M-16 -142H16M-16 -130H6" strokeWidth="4" /></g>} />
-      <Post x={1520} label="Ride again" color="#4f9a88" onActivate={(el) => onHotspot({ kind: "ride", to: 0 }, el)} glyph={glyphText("↻", 60)} />
+      <Post x={1180} label="GitHub" color="#3a3d52" onActivate={open(profile.github)} glyph={glyphText("</>", 36)} />
+      <Post x={1320} label="Résumé" color="#e79775" onActivate={open(profile.resume)} glyph={<g><rect x="-26" y="-170" width="52" height="64" rx="5" fill="#fff6da" /><path d="M-16 -154H16M-16 -142H16M-16 -130H6" strokeWidth="4" /></g>} />
+      <Post x={1460} label="Ride again" color="#4f9a88" onActivate={(el) => onHotspot({ kind: "ride", to: 0 }, el)} glyph={glyphText("↻", 60)} />
     </svg>
   );
 }

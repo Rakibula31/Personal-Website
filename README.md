@@ -23,18 +23,22 @@ npm run build
 
 | Path | What |
 |---|---|
-| `content/stops.ts` | All copy: stops, entries, About Me, links. **Edit this to update the site.** |
+| `content/stops.ts` | Stops, Experience and Projects entries, links |
+| `content/about.ts` | About Me: bio, coursework, hiking and cooking galleries, trail log. **To add photos, drop `<name>.webp` and `<name>-thumb.webp` into `public/photos/<hiking or cooking>/` and add an entry.** |
+| `content/scenes.ts` | Per-destination art: illustration, brightness baseline, sidewalk line, colours |
 | `components/World.tsx` | Layered stage, journey state, hotspots, dialogs |
-| `components/scenes/` | One illustrated environment per stop: `Home` (animated overlays on `queens.webp`), `Downtown`, `Arcade`, `Campus`, `Park`; shared `Sky`, `Traffic`, `Pigeon` and building blocks in `common.tsx` |
+| `components/scenes/` | `Scenes.tsx` places each v9 illustration with ambient animation and its clickable objects; `Arcade.tsx` is the arcade interior; shared `Sky`, `Traffic`, `Pigeon`, `Hot` |
+| `components/bus/` | The blue-and-gold bus, cabin and seated character |
+| `components/Gallery.tsx` | The photo viewer (arrows, keys, swipe, thumbnails) |
 | `components/Kid.tsx` | The character, built from separate parts (legs, arms, head, eyes) |
-| `components/Sprites.tsx` | Bus shelter with the arrival board, tablet and bus |
+| `components/Sprites.tsx` | Bus shelter with the arrival board, and the tablet |
 | `hooks/useKid.ts` | Personality: blinking, looking at the cursor, idle actions, sitting |
-| `hooks/useRide.ts` | The cancellable bus-ride timeline |
+| `hooks/useRide.ts` | The cancellable bus-ride timeline (ported from the reference) |
 | `hooks/useParallax.ts` | Pointer parallax (independent depth layers) |
 | `lib/sfx.ts` | Synthesized sound effects, off by default |
 | `app/world.css` | Layout, character poses and scene animation |
-| `public/queens.webp`, `public/scenes/home/` | Queens street and the tree crowns cut out of it |
-| `design/bus-reference/` | Original HTML prototype, kept for reference only |
+| `public/scenes/`, `public/photos/` | The five destination illustrations and the gallery photographs |
+| `design/bus-reference/` | The finalized HTML reference, kept for comparison only |
 
 Stops are deep-linkable (`/#projects`). `app/page.tsx` also renders the same
 content as plain HTML for crawlers, screen readers and no-JS.
@@ -42,5 +46,5 @@ content as plain HTML for crawlers, screen readers and no-JS.
 ## Adding a destination
 
 1. Add an entry to `content/stops.ts`.
-2. Draw a scene in `components/scenes/` (see `Arcade.tsx`): keep the sidewalk at y 725–770 so the shelter, kid and bus line up, and wrap clickable objects in `<Hot>`.
+2. Add its illustration to `content/scenes.ts` (set `feet` to where the sidewalk sits) and its objects to `components/scenes/Scenes.tsx`, wrapping clickable objects in `<Hot>`.
 3. Register it in `components/scenes/index.ts`.

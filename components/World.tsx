@@ -41,6 +41,7 @@ export function World() {
   const [pan, setPan] = useState(1); // portrait only: 0 left, 1 centre, 2 right
   const [bench, setBench] = useState(false);
   const [hint, setHint] = useState(true);
+  const [photo, setPhoto] = useState<[number, number]>([0, 0]); // selected photo in the hiking and cooking galleries
 
   const stage = useRef<HTMLDivElement>(null);
   const kid = useRef<HTMLButtonElement>(null);
@@ -191,7 +192,7 @@ export function World() {
     <div
       className={`world${riding ? " riding" : ""}`}
       data-stop={scene}
-      style={{ "--pfx": [0.06, 0.45, 0.92][pan], "--tone": art.tone, "--deep": art.deep, "--light": art.filter, "--fill": art.fill, "--sky": art.sky } as React.CSSProperties}
+      style={{ "--pfx": [0.06, 0.45, 0.92][pan], "--lfx": pan === 1 ? (scene === 2 ? 0.85 : 0.5) : [0.04, 0.5, 0.96][pan], "--tone": art.tone, "--deep": art.deep, "--light": art.filter, "--fill": art.fill, "--sky": art.sky } as React.CSSProperties}
       onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
         if (touchX.current === null || overlayOpen) return;
@@ -288,6 +289,8 @@ export function World() {
         index={card?.k ?? 0}
         origin={card?.origin ?? null}
         onGo={(k) => setCard((c) => c && { ...c, k })}
+        photo={photo}
+        onPhoto={(g, i) => setPhoto((p) => (g === 0 ? [i, p[1]] : [p[0], i]))}
       />
       <ArcadeRoom
         open={arcade !== false && !riding && stop === 2}

@@ -1,6 +1,6 @@
 import { World } from "@/components/World";
 import { profile, stops } from "@/content/stops";
-import { bio, cooking, coursework, hiking } from "@/content/about";
+import { bio, cooking, coursework, hiking, trailLog } from "@/content/about";
 
 export default function Home() {
   return (
@@ -39,9 +39,11 @@ export default function Home() {
             </div>
           ))}
           <h3>Hiking</h3>
-          <ul>{hiking.map((h) => <li key={h.title}>{h.title}{h.place ? `, ${h.place}` : ""}</li>)}</ul>
+          <ul>{hiking.map((h) => <li key={h.title}>{h.title}: {h.alt}{h.caption ? `. ${h.caption}` : ""}</li>)}</ul>
+          <h4>My trail log</h4>
+          <ul>{trailLog.map((t) => <li key={t.place}>{t.place}{t.region ? `, ${t.region}` : ""}</li>)}</ul>
           <h3>Cooking</h3>
-          {cooking.map((c) => (c.src ? <p key={c.src}>{c.alt ?? c.title}: {c.src}</p> : null))}
+          <ul>{cooking.map((c) => <li key={c.title}>{c.title}: {c.alt}{c.caption ? `. ${c.caption}` : ""}</li>)}</ul>
         </section>
         <section id="contact">
           <h2>Contact · Long Island City – Gantry Plaza</h2>
