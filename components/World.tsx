@@ -9,12 +9,10 @@ import { busParts as parts, part } from "./bus/parts";
 import { ArcadeRoom } from "./ArcadeRoom";
 import { originOf, type Origin } from "./Dialog";
 import { AboutModal, CardModal, HelloDialog, StopPanel, StopPicker } from "./Panels";
-import { MusicChip, MusicPanel } from "./MusicPlayer";
 import { SceneArt, lanes } from "./scenes/Scenes";
 import { Traffic } from "./scenes/Traffic";
 import type { Hotspot } from "./scenes/common";
 import { useRide } from "@/hooks/useRide";
-import { useSpotify } from "@/hooks/useSpotify";
 import { useKid } from "@/hooks/useKid";
 import { useParallax } from "@/hooks/useParallax";
 import { prefersReducedMotion } from "@/hooks/useSchedule";
@@ -36,10 +34,6 @@ export function World() {
   const [picker, setPicker] = useState(false);
   const [panel, setPanel] = useState(false);
   const [card, setCard] = useState<{ k: number; origin: Origin } | null>(null);
-  const [musicOpen, setMusicOpen] = useState(false);
-  const [musicSeen, setMusicSeen] = useState(false); // album art is fetched only once the queue has been opened
-  const embedRef = useRef<HTMLDivElement>(null);
-  const music = useSpotify(embedRef);
   const [hello, setHello] = useState<Origin | false>(false);
   const [arcade, setArcade] = useState<Origin | false>(false);
   const [sound, setSound] = useState(false);
@@ -257,7 +251,6 @@ export function World() {
       </header>
       <footer>
         <div className="row">
-          <MusicChip music={music} open={musicOpen} onToggle={() => { play("open"); setMusicSeen(true); setMusicOpen((o) => !o); }} />
           <button className="chip snd" onClick={toggleSound} aria-pressed={sound} aria-label={sound ? "Turn sound off" : "Turn sound on"}>
             {sound ? "🔊" : "🔈"}
           </button>
@@ -266,7 +259,6 @@ export function World() {
           {last ? "Ride home ↻" : `Next · ${stops[stop + 1].label} →`}
         </button>
       </footer>
-      <MusicPanel music={music} open={musicOpen} onClose={() => setMusicOpen(false)} hidden={riding} seen={musicSeen} embedRef={embedRef} />
       {riding && <button className="pill skip" onClick={skip}>Skip ride →</button>}
 
       <StopPicker open={picker} onClose={() => setPicker(false)} current={stop} onPick={go} />
