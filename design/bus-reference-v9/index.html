@@ -1,0 +1,382 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Rakibul Alam — Last Bus Home</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111c23;color:#fcf7eb;font:16px Arial,sans-serif;--a:#ffce87;min-height:100svh;display:flex;flex-direction:column;padding:4vh 5vw;isolation:isolate}
+#scene,body:after{position:fixed;inset:0;z-index:-2;background:url(stop.webp) center/cover;transition:transform 1s,filter .8s,background-position 1s}
+body:after{content:"";z-index:-1;background:linear-gradient(90deg,#051019c9,transparent 75%),linear-gradient(#08162499,transparent 23%,transparent 65%,#051019ec)}
+.away #scene{transform:scale(1.09);filter:brightness(.68)}
+body:has(dialog[open]) #scene{transform:scale(1.2)}
+button,a{cursor:pointer;color:inherit;background:none;border:0;text-decoration:none;font:inherit;padding:0;transition:.25s}button:hover,a:hover,.active{color:var(--a)}header,footer,nav,.row,#music,#forward,.item,.bar{display:flex;align-items:center;gap:16px}header,footer,.item,.bar{justify-content:space-between}header,footer{font-size:14px}nav{gap:2vw}nav button{padding:12px 0;position:relative}nav button:after{content:'';position:absolute;bottom:2px;left:0;width:100%;height:2px;background:var(--a);transform:scaleX(0);transition:.3s}nav button:hover:after,.active:after{transform:scaleX(1)}
+#brand{font-weight:bold;letter-spacing:-.3px}.pill{border:1px solid #fff7;border-radius:30px;padding:11px 19px}.pill:hover{background:#ffffff15}svg{width:26px;fill:none;stroke:currentColor;stroke-width:1.6}
+main{margin:auto 0;width:min(630px,58vw);padding:6vh 0;animation:show .6s both}
+@keyframes show{from{opacity:0;transform:translateY(14px)}}
+small,.label{font:12px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--a)}.label{display:flex;align-items:center;gap:12px}.label b{background:var(--a);padding:5px 8px;border-radius:5px;color:#152532}
+h1,h2{font:normal clamp(52px,7vw,125px)/1 Georgia;letter-spacing:-.055em;margin:22px 0}h1{white-space:nowrap}i{color:var(--a)}p{font-size:clamp(17px,1.4vw,23px);line-height:1.55;color:#edece6;margin:12px 0 28px}.cta,#arrow{border-radius:30px;background:var(--a);color:#121f26;font-weight:bold;padding:16px 23px;font-size:15px}.cta:hover,#forward:hover #arrow{transform:translateX(6px);background:#fff2d8;color:#152532}
+#music,#forward{text-align:left;line-height:1.6}#music small,#forward small{display:block;color:#d4dad9;font-size:10px}#disc{display:block;width:48px;height:48px;background:radial-gradient(circle,#15212a 4%,#e9a866 5% 26%,transparent 27%),repeating-radial-gradient(#10171c 0 2px,#30373c 3px);border-radius:50%;border:1px solid #fff6;transition:.6s}#music:hover #disc{transform:rotate(80deg) scale(1.13)}#arrow{font-size:22px;background:#ffffff15;border:1px solid #fff6;color:white;padding:4px 13px;transition:.3s}
+.item{width:100%;border-top:1px solid #fff4;padding:17px 6px;text-align:left;font-size:22px}.item:hover{padding-left:20px;background:#ffffff0d}.item span:last-child{margin-left:auto}.item em{display:block;font:14px/1.5 Arial;color:#d6dde1;margin-top:4px}.item small{font-size:11px}
+dialog{width:min(750px,94vw);max-height:89svh;background:#f5f1e7;color:#15242c;border:0;border-radius:18px;padding:clamp(20px,4vw,52px);--a:#90511a}dialog[open]{animation:zoom .45s cubic-bezier(.15,.7,.27,1)}@keyframes zoom{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.52)}}dialog::backdrop{background:#04111bb5;backdrop-filter:blur(9px)}dialog p{color:#35434a;font-size:17px;margin:6px 0 20px}dialog h2{font-size:clamp(36px,5vw,62px)}dialog .item{border-color:#18243433}dialog .item em{color:#35434a}dialog .bar{font-size:14px}#close{font-size:26px}#inside strong{display:block;margin-top:21px}.paper{background:white;box-shadow:0 5px 16px #0002;padding:12px 12px 22px;transform:rotate(-1deg);margin:22px auto;width:90%;text-align:center;font:italic 18px Georgia}.paper div{background:#e0e2da center/cover;aspect-ratio:2.2;display:grid;place-items:center;margin-bottom:15px}.paper svg{width:75px;stroke:#657570;stroke-width:1.2}.bottom{border-top:1px solid #15242c33;padding-top:18px;margin-top:26px}.bottom button{font-weight:bold}.away h1{font-size:clamp(42px,5vw,80px)}#clock{font:12px monospace;letter-spacing:1px}
+@media(max-width:820px){#brand span,#clock{display:none}main{width:85vw}nav{gap:14px}#scene{background-position:87% center}}
+@media(max-width:630px){header{flex-wrap:wrap;gap:8px}#brand span{display:inline}nav{order:3;width:100%;justify-content:space-between;gap:4px;font-size:12px}body{padding:20px 5vw}body:after{background:linear-gradient(#03111de6,transparent 35%,#06121bd9 66%,#051019)}main{width:100%;padding:32svh 0 6svh;margin-top:auto}.away main{padding:5vh 0}.away #scene{filter:brightness(.38)}h1{font-size:13vw}p{font-size:16px}.item{font-size:19px;padding:13px 0}.item em{font-size:13px}#disc{width:36px;height:36px}#music,#forward{gap:8px;font-size:13px}#arrow{font-size:17px;padding:4px 10px}.label{font-size:10px}dialog p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+:root{--ink:#22203e;--cream:#fff6da;--yellow:#ffce59}body{font-family:"Trebuchet MS",Arial,sans-serif;background:#373959;padding:0;color:var(--ink);font-weight:bold}body:after{display:none}
+#world{position:fixed;inset:0;overflow:hidden;--u:min(1vw,1.8svh);--ground:81%;background:#9895d8}
+#street{position:absolute;inset:0;background:url(queens.webp) center/100% 100%}
+header,footer{position:fixed;left:4vw;right:4vw;z-index:4;pointer-events:none}header{top:4vh}footer{bottom:4vh}header>*,footer>*{pointer-events:auto}
+.chip,#music,.pill,#skip{background:var(--cream);border:3px solid var(--ink);border-radius:17px;box-shadow:0 4px var(--ink);padding:10px 16px;color:var(--ink);font-weight:900;gap:10px}
+.chip:hover,#music:hover,.pill:hover,#skip:hover{background:var(--yellow);transform:translateY(-3px);color:var(--ink)}
+#music small{color:#514661}#disc{height:34px;width:34px}#brand b{background:var(--ink);color:var(--yellow);padding:4px 7px;border-radius:7px}
+#intro{position:absolute;text-align:center;top:12%;width:100%;pointer-events:none}
+#intro h1{font:1000 clamp(45px,7vw,11vh)/1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:-.045em;color:var(--cream);-webkit-text-stroke:.075em var(--ink);paint-order:stroke fill;text-shadow:0 .065em var(--ink);margin:0 0 14px}
+#intro span{background:var(--ink);border-radius:30px;padding:7px 16px;color:var(--cream);font-size:clamp(12px,1.2vw,19px)}
+.sprite{position:absolute;bottom:calc(100% - var(--ground));transform:translateX(-50%);width:calc(var(--u)*var(--w));overflow:visible}
+.sprite svg{display:block;width:100%;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+#shelter{left:49%;--w:31}#kid{left:46%;--w:7.8;z-index:3}#kid svg{transform-origin:bottom;animation:breathe 3s infinite ease-in-out}#eyes{animation:blink 5s infinite;transform-origin:50% 30%}
+@keyframes breathe{50%{transform:scaleY(.98)}}@keyframes blink{0%,48%,52%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+#tablet{left:58%;--w:6.5;z-index:1}#tablet span{position:absolute;white-space:nowrap;left:50%;bottom:105%;transform:translateX(-50%);border-radius:12px;background:var(--yellow);border:3px solid var(--ink);padding:9px 14px;box-shadow:0 3px var(--ink);color:var(--ink);font-weight:900;font-size:clamp(13px,1.1vw,18px);animation:float 2s ease-in-out infinite}
+@keyframes float{50%{translate:0 -5px}}#tablet:hover svg{filter:drop-shadow(0 0 9px #fff9aa)}#tablet:hover span{background:white}
+#bus{--w:49;left:36%;bottom:calc(100% - var(--ground) - var(--u)*5);z-index:2;visibility:hidden}#bus svg{stroke-width:5}#door{transition:transform .26s}#bus.open #door{transform:translateX(-92px)}
+#skip{position:fixed;bottom:4vh;right:4vw;z-index:7}.riding header,.riding footer,.riding #tablet span{display:none}
+dialog{border:4px solid var(--ink);box-shadow:0 8px var(--ink);background:var(--cream);color:var(--ink);font-weight:400;--a:#7a431a}dialog h2{font:bold clamp(30px,4vw,52px)/1.05 "Trebuchet MS",sans-serif;letter-spacing:-.045em}dialog::backdrop{background:#16133285;backdrop-filter:blur(4px)}
+#pad{width:min(550px,92vw);border:12px solid var(--ink);border-radius:30px;background:#ecebff;padding:23px}
+#pad .item{background:var(--cream);border:2px solid var(--ink);box-shadow:0 3px var(--ink);border-radius:12px;padding:12px;margin:10px 0;font-weight:bold;font-size:18px}
+#pad .item:hover{transform:translateX(4px);background:var(--yellow);color:var(--ink)}#pad .item em{font-size:13px}#pad .bar button{font-weight:bold}#pad h2{margin:16px 0 20px}#pad b{background:#ffd064;padding:7px;border-radius:8px}
+@media(max-aspect-ratio:1/1){#world{--u:min(2vw,1.48svh)}#street{background-size:auto 100%}#kid{left:41%}#tablet{left:66%}#bus{left:calc(41% - var(--u)*10)}#intro{top:13%}#intro h1{font-size:12vw}#brand span{display:none}.chip,#music,.pill{font-size:12px;padding:7px 10px}header .row{gap:6px}#music small{font-size:9px}}
+@media(max-height:550px){#intro{top:9%}#intro h1{font-size:8vh}#intro span{font-size:10px}#music,.chip,.pill{padding:4px 9px;font-size:11px}#tablet span{font-size:11px;padding:4px}#brand span{display:none}}
+</style>
+<style>
+#other{position:absolute;inset:0;background:center/100% 100%}
+#kid{translate:0; transform:translateX(-50%);transform-origin:bottom center}
+#bus{--w:72;left:calc(46% - var(--u)*12);bottom:calc(100% - var(--ground) - var(--u)*5.5)}
+.riding #kid svg{animation:none}
+#bus #rider svg{stroke-width:4}
+#street,#other{backface-visibility:hidden}
+@media(max-aspect-ratio:1/1){#other{background-size:auto 100%}#bus{left:calc(41% - var(--u)*12)}}
+</style><style>
+#pad{max-height:88svh;scrollbar-width:thin}
+#pad small{letter-spacing:.6px}
+#pad .item span:last-child{white-space:nowrap}
+#bus{transform-origin:center bottom}
+#bus>svg{transform-origin:50% 80%}
+#statusline{display:inline-block;max-width:96vw}
+#street,#other{background-repeat:no-repeat}
+#tablet:disabled{transition:none}
+.riding #kid svg{animation:none}
+@media(max-width:600px){#pad{padding:16px;border-width:8px}#pad .item{font-size:16px;padding:10px}#pad .item em{font-size:12px}}
+</style><style>
+#openHere:not([hidden]){display:block;margin:16px auto 0;pointer-events:auto;background:var(--tone);font-size:17px}
+#openHere:hover{background:var(--cream)}
+.riding #openHere,.riding #intro h1{display:none!important}
+#onward,#tablet span,#pad b{background:var(--tone)}
+#onward:hover{background:var(--cream)}
+#pad{background:color-mix(in srgb,var(--tone) 20%,white)}
+#pad .dest{display:grid;grid-template-columns:100px 1fr auto;gap:13px;padding:6px 14px 6px 6px;border-left:7px solid var(--t)}
+#pad .dest:hover{background:color-mix(in srgb,var(--t) 36%,white)}
+.dest .thumb{height:56px;background-size:cover;background-position:center;border-radius:7px;position:relative}
+#pad .dest b{position:absolute;left:-2px;bottom:-1px;font:bold 12px monospace;padding:3px 5px;background:var(--t);border:1px solid var(--ink);border-radius:5px}
+#pad .dest span:last-child{font-size:14px}
+@media(max-width:560px){#pad .dest{grid-template-columns:60px 1fr auto;gap:8px;padding-right:6px}#pad .dest em{font-size:11px}#pad .dest span:last-child{font-size:11px}#intro h1{font-size:11vw}#openHere:not([hidden]){font-size:14px}#onward{max-width:48vw}#pad .dest .thumb{height:50px}}
+@media(max-height:550px){#intro{top:12%}#openHere:not([hidden]){margin-top:4px;padding:4px;font-size:12px}#intro h1{font-size:7vh;margin-bottom:5px}}
+</style><style>
+#world{--cream:#f7eed7}
+#street,#other,.dest .thumb{filter:var(--light)}
+[data-stop="0"]{--light:brightness(.85) saturate(.75)}
+[data-stop="1"]{--light:brightness(.81) saturate(.59)}
+[data-stop="2"]{--light:brightness(.85) saturate(.65)}
+[data-stop="3"]{--light:brightness(.84) saturate(.72)}
+[data-stop="4"]{--light:brightness(.94) saturate(.76)}
+#shelter,#bus,#kid,#tablet svg{filter:saturate(.82) brightness(.94)}
+#tablet:hover svg{filter:drop-shadow(0 0 6px #ffe3ac)}
+#pad{background:color-mix(in srgb,var(--tone) 18%,#f6f1e8)}
+#pad b{background:var(--tone)}
+</style><style>
+#street,#other{will-change:transform}
+.riding #intro{z-index:1}
+.riding #statusline{border:2px solid #ffebbb80}
+.gallery{margin:12px 0 20px;text-align:center}
+.gallery img{display:block;max-height:43svh;max-width:100%;margin:0 auto;border:8px solid white;box-shadow:0 3px 12px #33221a30;border-radius:4px}
+.gallery .bar{margin:16px auto;justify-content:center}
+.gallery button,.upload{background:#fffaf0;border:2px solid var(--ink);border-radius:12px;padding:9px 14px;font-weight:bold}
+.upload{display:inline-block;cursor:pointer;font-size:14px}
+#inside .bio{font-size:16px}
+#pad .bio{font-size:16px;line-height:1.48;color:var(--ink);margin:10px 0 20px}
+.trail{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #22203e28;gap:12px}
+.trail span{font-size:14px;color:#635549;text-align:right}
+#inside .hint{font-size:13px;color:#5b5651;margin:12px 0}
+</style><div id=world>
+<div id=street></div>
+<div id=intro><h1>Rakibul Alam</h1><span id=statusline>Software engineer · Georgia Tech · Queens, NY</span><button hidden id=openHere class=chip onclick="panel(n)"></button></div>
+<div id=shelter class=sprite><svg viewBox="0 0 380 268">
+<ellipse cx="191" cy="257" rx="208" ry="14" fill="#302956" opacity=".3" stroke="none"/>
+<path d="M22 256V30H344V256Z" fill="#96d6e6" fill-opacity=".84"/>
+<path d="M55 126L110 71M54 154L137 71M197 206L294 109M250 185L302 133" stroke="#fff" opacity=".5" stroke-width="9"/>
+<path d="M23 250H341M125 28V247M236 28V247" stroke-width="7"/>
+<path fill="var(--deep)" d="M14 33H29V258H14ZM337 33H352V258H337Z"/>
+<path d="M6 39L20 8Q22 4 36 4H330Q344 4 348 10L362 39Z" fill="var(--tone)"/>
+<rect x="4" y="32" width="360" height="14" rx="5" fill="var(--deep)"/>
+<rect x="43" y="48" width="278" height="39" rx="4" fill="#262343"/>
+<text id=sign style="font-size:15px" x="182" y="74" fill="var(--tone)" stroke="none" text-anchor="middle" font-size="20" font-family="monospace" font-weight="bold">Q31 • HILLSIDE AV / 179 ST</text>
+<path d="M63 214V253M203 214V253" stroke-width="11"/>
+<rect x="40" y="174" width="190" height="34" rx="6" fill="#ed965a"/><rect x="35" y="209" width="200" height="14" rx="5" fill="#ffc477"/>
+<path d="M44 191H227"/>
+</svg></div>
+<div id=kid class=sprite><svg viewBox="0 0 106 182">
+<ellipse cx="54" cy="174" rx="50" ry="7" fill="#312949" opacity=".4" stroke="none"/>
+<g class="leg"><path fill="#30365b" d="M28 126H55L50 165H24Z"/><path fill="#fff6da" d="M23 161H46Q60 163 55 174H21Z"/></g>
+<g class="leg"><path fill="#30365b" d="M53 126H79L83 165H58Z"/><path fill="#fff6da" d="M59 161H80Q96 163 92 174H58Z"/></g>
+<rect x="9" y="88" width="32" height="46" fill="#d37947" rx="11"/>
+<path fill="#449788" d="M39 77Q18 76 19 93L26 99L17 126Q19 134 29 133L33 130H84L82 125Q101 127 89 101Q84 82 72 80Z"/>
+<path d="M32 128L36 111M81 128L78 111M45 95L44 105M65 95L64 105M46 117H66" stroke-width="3"/>
+<path fill="#bb774f" d="M24 43Q20 89 60 89Q98 89 91 39L57 20Z"/>
+<path fill="#292133" d="M26 70Q7 62 14 45Q-2 35 16 27Q10 10 33 14Q42 -2 56 10Q80 -3 83 16Q107 19 94 39Q101 51 88 52L72 36Q62 51 49 45L51 37Q43 48 31 49Z"/>
+<path d="M16 57Q6 10 56 10Q85 10 91 35" stroke="#424965" stroke-width="7"/>
+<rect x="12" y="45" width="23" height="28" rx="10" fill="#878faf"/>
+<g id=eyes stroke-width="6"><path d="M54 56V60M81 55V59"/></g><path d="M62 72Q68 76 74 71" stroke-width="3"/>
+</svg></div>
+<button id=tablet class=sprite onclick="choose()"><span>Tap for stops ↓</span><svg viewBox="0 0 90 160"><path d="M39 72H52V147H39Z" fill="#636686"/><rect x="22" y="145" width="49" height="10" rx="4" fill="#414761"/><rect x="4" y="5" width="82" height="98" rx="12" fill="#373753"/><rect x="11" y="12" width="68" height="80" rx="6" fill="#fffadc"/><path d="M24 28H48V52H65V77" stroke="#e67049" stroke-width="6"/><g fill="#ffcf6d"><circle cx="24" cy="28" r="6"/><circle cx="48" cy="52" r="6"/><circle cx="65" cy="77" r="6"/></g></svg></button>
+<div id=bus class=sprite><svg style="overflow:visible" viewBox="0 0 800 280">
+<defs>
+<linearGradient id=glass x2="0" y2="1"><stop stop-color="#434376"/><stop offset="1" stop-color="#8eabce"/></linearGradient>
+<clipPath id="insideCab"><rect x="564" y="49" width="123" height="159"/><rect x="453" y="54" width="89" height="78" rx="6"/></clipPath><clipPath id=entry><rect x="564" y="49" width="123" height="159"/></clipPath>
+<g id=wheel><circle r="41" fill="#24263f"/><circle r="28" fill="#8998b9"/><circle r="19" fill="#d0d9e4" stroke-width="3"/><circle r="8" fill="#59628d"/><path d="M0 -14v1M0 13v1M-14 0h1M13 0h1" stroke-width="6"/></g>
+<g id=pane><rect width="97" height="87" rx="7" fill="url(#glass)"/><path d="M12 58l40-43M36 52L70 16" stroke="white" stroke-opacity=".24" stroke-width="7"/><path d="M1 24H96" stroke-width="3"/><path d="M10 82V68Q10 62 16 62H29Q35 62 35 68V82M59 82V68Q59 62 65 62H78Q84 62 84 68V82" stroke="none" fill="#414a78"/></g>
+</defs>
+<ellipse cx="400" cy="260" rx="397" ry="15" fill="#221939" stroke="none" opacity=".44"/>
+<path d="M74 30L95 6H340L369 30M495 31L514 11H690L711 31" fill="#b0beda"/>
+<path d="M11 219V45Q11 25 32 25H731Q758 25 766 58L787 144V220Q787 237 767 237H29Q11 237 11 219Z" fill="#1955a1"/>
+<path d="M14 128H778L784 148V194H14Z" fill="#57bde4" stroke="none"/>
+<path d="M13 139H782V154H13Z" fill="#ffc73e" stroke="none"/>
+<path d="M13 167H210L382 222H541L585 237H304Z" fill="#1c396b" stroke="none"/>
+<path d="M13 46H758L782 137H13Z" fill="#252941"/>
+<use href="#pane" x="23" y="49"/><use href="#pane" x="128" y="49"/><use href="#pane" x="343" y="49"/><use href="#pane" x="449" y="49"/>
+<rect x="232" y="49" width="102" height="164" rx="5" fill="#252941"/>
+<path d="M240 56H278V203H240ZM288 56H326V203H288Z" fill="url(#glass)"/>
+<path d="M700 54H758L777 134H700Z" fill="url(#glass)"/>
+<path d="M714 114L743 72M731 119L752 89" stroke="#e3f5fa" opacity=".53"/>
+<path d="M714 49V32H785V65" fill="none"/><rect x="778" y="57" width="15" height="33" rx="5" fill="#303354"/>
+<rect x="339" y="29" width="350" height="24" rx="6" fill="#211f35"/>
+<text id=led x="513" y="47" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#ffc547" stroke="none">Q31 QUEENS LOCAL</text>
+<path d="M30 35H48M130 35H144M717 35H730" stroke="#ffbf49" stroke-width="7"/>
+<path d="M29 164H83M29 174H83M29 184H83M29 194H83" stroke="#2a4176" stroke-width="4"/>
+<text x="354" y="183" font-size="18" fill="white" stroke="none" font-weight="bold">Queens Local</text>
+<text x="704" y="184" font-size="15" stroke="none" fill="#152948">0031</text>
+<use class=tire href="#wheel" x="151" y="230"/><use class=tire href="#wheel" x="491" y="230"/>
+<path d="M15 219H94M551 225H779" stroke-width="11"/>
+<defs><linearGradient id="beam"><stop stop-color="#fff9ad" stop-opacity=".65"/><stop offset="1" stop-color="#fff9ad" stop-opacity="0"/></linearGradient></defs><path d="M780 166L960 179V272L780 183Z" fill="url(#beam)" stroke="none"/><rect x="753" y="163" width="34" height="22" rx="7" fill="#fff2a7"/><rect x="11" y="150" width="13" height="25" rx="5" fill="#ef6c68"/>
+<g clip-path="url(#entry)">
+<rect x="564" y="49" width="123" height="159" fill="#ffe0a2"/>
+<path d="M577 198V61H674V198" stroke="#ce8c4c" fill="none"/>
+<path d="M563 193H687V209H563Z" fill="#737799"/>
+</g><g clip-path="url(#insideCab)"><g id=rider></g></g><g clip-path="url(#entry)">
+<g id=dleft><rect x="563" y="49" width="63" height="164" fill="#313650" fill-opacity=".15"/><rect x="570" y="57" width="49" height="137" rx="5" fill="#596ead" fill-opacity=".22" style="fill:#9ad4ff"/></g>
+<g id=dright><rect x="626" y="49" width="63" height="164" fill="#313650" fill-opacity=".15"/><rect x="633" y="57" width="47" height="137" rx="5" fill="#9ad4ff" fill-opacity=".35"/></g>
+</g>
+<rect x="563" y="50" width="125" height="159" fill="none"/>
+</svg></div></div>
+<header><button id=brand class="chip row" onclick="choose()"><b>Q31</b><span>Last Bus Home</span></button><div class=row><a class=pill href="Rakibul-Alam.pdf" target=_blank>Résumé ↗</a><button class=chip onclick="choose()">Stops ☰</button></div></header>
+<footer><button id=music onclick="queue(this)"><span id=disc></span><span><small>On repeat</small>Music queue ↑</span></button><button id=onward class=pill onclick="ride((n+1)%5)">Next · Experience →</button></footer>
+<style>
+#cabin{position:fixed;z-index:5;inset:0;overflow:hidden;background:#252844;pointer-events:none}
+#shell{position:absolute;width:max(100vw,144svh);height:100%;left:50%;transform:translateX(-50%);overflow:hidden}
+#shell>svg{width:100%;height:100%;position:absolute;inset:0;stroke:#1a203a;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.passby{position:absolute;top:10%;height:70%;width:165%;left:-1%;background:center 40%/cover;filter:blur(2.5px) saturate(.79) brightness(.89)}
+#destination{position:absolute;top:4%;left:50%;transform:translateX(-50%);border-radius:13px;border:3px solid #11162d;box-shadow:0 4px #171830;background:#161c34;color:#ffce78;letter-spacing:1px;font:bold clamp(12px,1.4vw,21px) monospace;text-align:center;padding:10px 21px;white-space:nowrap}
+#destination small{color:#b3c0d5;display:block;font:11px monospace;letter-spacing:2px;margin-bottom:5px}
+@media(max-height:500px){#destination small{display:none}#destination{top:2%;padding:6px 12px}}
+</style>
+<div id=cabin hidden aria-hidden=true><div id=shell>
+<div id=fromView class=passby></div><div id=toView class=passby></div>
+<svg viewBox="0 0 1400 850" preserveAspectRatio="none" fill="none">
+<defs>
+<linearGradient id=wall x2="0" y2="1"><stop stop-color="#565978"/><stop offset="1" stop-color="#2c3352"/></linearGradient>
+<linearGradient id=gleam x2=".3" y2="1"><stop stop-color="#fff1bf" stop-opacity=".32"/><stop offset=".65" stop-color="#9dc8fa" stop-opacity=".08"/><stop offset="1" stop-color="#464576" stop-opacity=".32"/></linearGradient>
+<g id=seat><path d="M5 734L-14 501Q-16 467 18 464H190Q224 465 224 497L239 718Z" fill="#293961"/><path d="M22 723L4 509Q1 487 24 486H184Q205 487 205 510L221 712Z" fill="#536fa3"/><path d="M22 534L68 568 112 534 154 568 198 534M28 594L69 626 114 594 157 626 203 594" stroke="#7693bb" stroke-width="9"/><path d="M40 774V850M216 774V850" stroke="#171f39" stroke-width="19"/><rect x="0" y="708" width="260" height="78" rx="26" fill="#2e426b"/><rect x="0" y="709" width="260" height="48" rx="21" fill="#6984b6"/></g>
+<g id=loop><rect x="-10" y="113" width="20" height="85" rx="8" fill="#303659"/><path d="M0 192L-32 244Q-38 257 -21 257H21Q38 257 32 244Z" stroke="#ffbb59" stroke-width="13"/></g>
+</defs>
+<rect y="110" width="1400" height="508" fill="url(#gleam)" stroke="none"/>
+<g stroke="#fff" stroke-width="20" opacity=".16"><path d="M250 117L69 565M320 116L210 410M1060 123L890 544M1160 126L1090 315"/></g>
+<path d="M-10 -10H1410V860H-10Z M-15 164H1415V594H-15Z" fill-rule="evenodd" fill="url(#wall)"/>
+<path d="M0 582H1400M285 154V599M1120 154V599" stroke-width="35"/>
+<path d="M285 164V586M1120 164V586" stroke="#465773" stroke-width="16"/>
+<path d="M0 162H1400M0 608H1400" stroke="#999eb0" stroke-width="10"/>
+<path d="M0 112H1400" stroke-width="27"/><path d="M0 109H1400" stroke="#f2ac51" stroke-width="12"/>
+<rect x="44" y="28" width="373" height="30" rx="14" fill="#ffedb8"/><rect x="983" y="28" width="373" height="30" rx="14" fill="#ffedb8"/>
+<g id=straps><use href="#loop" x="148"/><use href="#loop" x="398"/><use href="#loop" x="998"/><use href="#loop" x="1250"/></g>
+<path d="M-5 797H1405V860H-5Z" fill="#20273f"/>
+<use href="#seat" x="-28"/><use href="#seat" x="236"/><use href="#seat" x="500"/><use href="#seat" x="764"/><use href="#seat" x="1028"/><use href="#seat" x="1292"/>
+<path d="M213 110V850M1187 110V850" stroke-width="26"/><path d="M213 110V850M1187 110V850" stroke="#ffbd59" stroke-width="14"/>
+<g id=seated transform="translate(521 245) scale(3.05)" stroke="#22203e" stroke-width="3.3">
+<path d="M36 133L76 134Q92 133 97 147L105 180H87L75 157H41Q25 156 30 142Z" fill="#323759"/>
+<path d="M32 139L61 141Q75 141 76 152L81 181H63L56 160H39Q23 160 27 140Z" fill="#464b72"/>
+<path d="M62 176H81Q96 179 94 187H62ZM86 176H105Q119 179 117 187H85Z" fill="#fff5db"/>
+<path d="M22 141Q20 93 34 82H70Q86 93 87 140Q55 147 22 141Z" fill="#459987"/>
+<path d="M48 95L47 106M65 95L65 105" stroke-width="2.4"/>
+<path d="M66 122Q77 117 79 127L91 132Q101 143 80 144L61 141" fill="#b97952"/>
+<path d="M29 101Q18 116 27 133Q32 142 61 141L65 123L46 119L45 109" fill="#56ad95"/>
+<g id=nod><path fill="#bb774f" d="M24 43Q20 89 60 89Q98 89 91 39L57 20Z"/>
+<path fill="#292133" d="M26 70Q7 62 14 45Q-2 35 16 27Q10 10 33 14Q42 -2 56 10Q80 -3 83 16Q107 19 94 39Q101 51 88 52L72 36Q62 51 49 45L51 37Q43 48 31 49Z"/>
+<path d="M16 57Q6 10 56 10Q85 10 91 35" stroke="#424965" stroke-width="7"/>
+<rect x="12" y="45" width="23" height="28" rx="10" fill="#878faf"/>
+<g id=insideEyes stroke-width="6"><path d="M54 56V60M81 55V59"/></g><path d="M62 72Q68 76 74 71" stroke-width="3"/>
+</g>
+</g>
+<g transform="translate(839 586)" stroke-width="6"><path d="M42 30Q52 -16 94 17L100 38" fill="none"/><path d="M0 142L7 63Q15 19 67 22Q132 23 137 93L142 149Q127 167 25 163Q1 162 0 142Z" fill="#bd683a"/><rect x="38" y="88" width="86" height="53" rx="14" fill="#ed9b62"/><path d="M48 102H112M64 102V115"/><rect x="57" y="44" width="32" height="24" rx="4" fill="#ffe3ab"/></g>
+</svg></div><div id=destination></div></div>
+<button id=skip hidden>Skip ride →</button>
+<dialog id=pad></dialog>
+<dialog id=box><div class=bar><small id=kicker></small><button id=close aria-label="Close" onclick="box.close()">×</button></div><section id=inside></section></dialog>
+<script>
+const list=['Home','Experience','Projects','About Me','Contact'],main=document.querySelector('main'),nav=document.querySelector('nav')
+let n=0
+const data=[[],[
+['Capital One','Incoming software engineering intern','Summer 2027','McLean, Virginia','Next summer','I’ll join Capital One’s Technology Internship Program as a software engineering intern.'],
+['IBM','Software engineering intern · Dependency Based Build','2026','May – August 2026 · Java, Groovy, YAML','Making build configuration faster','Teams had to hand-edit YAML files to change build options. I extended zBuilder to accept custom command-line arguments so teams could pass those changes directly.','An estimated 15 minutes saved per build','Across 350+ enterprise configurations, the change reduced manual configuration effort by 30%. It shipped in DBB 4.0.','Making results easier to inspect','I extended JSON reporting with customizable HTML reports using AnyTypeRecords. The feature improved visibility across 10,000+ builds and also shipped in DBB 4.0.','Updating COBOL documentation','I wrote scripts that identify changed code and regenerate only the relevant documentation sections, reducing AI token use.'],
+['University at Buffalo','Undergraduate researcher · Decision and Risk Lab','2025','May – July 2025 · Python, Flask, JavaScript','Exploring misinformation','I connected interactive web views to Flask services so researchers could explore how misinformation spreads across networks of 5,000+ data points.','Mapping coverage','I used Voronoi diagrams to model police response coverage near campus across five or more scenarios. I worked with two faculty members and three graduate researchers.'],
+['Computer Science TA','Teaching assistant · Python','2025','February – May 2025','Teaching debugging','I reviewed 250+ Python assignments, gave students feedback on code quality and worked through bugs with them one-on-one.','Working in teams','I mentored student project teams on collaboration and introduced data science concepts.']],
+[['ToroRise','Personal finance dashboard','Web','Next.js · React · Supabase · Clerk · Plaid','One view across accounts','I built a dashboard to track spending, credit usage and financial health across 1,000+ transactions from three or more financial institutions.','From transactions to patterns','I built AI-assisted analysis to highlight spending spikes, recurring expenses and opportunities to save across multiple months.','Behind the interface','Clerk handles authentication. I used dynamic routing and more than ten reusable components to keep the dashboard responsive.'],
+['2D Platformer','Game engine · Physics and adaptive enemies','Java','Java · Vector2D · SpriteGraphics','Building the engine','I split rendering, physics and entities into separate modules and built a custom rendering pipeline with vector math.','Enemy behavior','I combined physics and event-driven movement for the player and five or more enemy types. Decision trees let enemies respond to changing game conditions, including invincibility.'],
+['Algebra for Growers','Interactive Algebra I tutor','Python','Python · Tkinter','Separating lessons from logic','I built a desktop tutoring app with distinct modules for lesson content, application logic and session state. That lets me change what a lesson teaches without rewriting the interface.']],
+[['Applied Combinatorics','Graphs, counting and generating functions','','Georgia Tech','Route planning','A bus network makes a good graph. Stops become vertices and connections become edges. I studied graph coloring, paths and ways to count possibilities.'],['Computer Organization','LC-3, C and memory','','Georgia Tech','Under the hood','I worked with assembly, stack frames, pointers and the way a computer represents data in memory.'],['Data Structures & Algorithms','Trees, graphs and search','','Georgia Tech','Finding a path','I studied graph traversal, shortest paths and how the choice of data structure affects running time.'],['More coursework','Mathematics and Computing · May 2028','','Georgia Tech','Mathematics','Differential Equations, Linear Algebra and Foundations of Mathematics & Computing.','Programming','Object-Oriented Programming.']],
+[['Hiking','My trail log'],['Cooking','From my camera roll']]]
+function modal(el,title,html){
+let r=el.getBoundingClientRect();box.style.setProperty('--x',(r.x+r.width/2-innerWidth/2)+'px');box.style.setProperty('--y',(r.y+r.height/2-innerHeight/2)+'px');kicker.textContent=title;inside.innerHTML=html;if(!box.open)box.showModal();box.scrollTop=0;document.getElementById('close').focus()}
+function openCard(j,el){
+let arr=data[n],k=(j+arr.length)%arr.length,[title,sub,date,meta,...body]=arr[k]
+if(n===3&&k>0)return album(k,el)
+let frame='<small>'+meta+'</small>'
+modal(el,list[n]+' / 0'+(k+1)+' of 0'+arr.length,'<h2>'+title+'</h2>'+frame+body.map((v,i)=>i%2?'<p>'+v+'</p>':'<strong>'+v+'</strong>').join('')+'<div class="bar bottom"><button onclick="openCard('+(k-1)+',this)">← Previous</button><button onclick="openCard('+(k+1)+',this)">'+arr[(k+1)%arr.length][0]+' →</button></div>')}
+const trails=[['Acatenango','Guatemala'],['Hanging Rock','North Carolina'],['Daniel Boone',''],['Old Rag','Virginia'],['Clouds Rest','Yosemite, California'],['Arkaquah Trail','Brasstown Bald, Georgia']]
+const photos=[[],[],['kitchen.webp']]
+let photoIndex=[0,0,0]
+function album(k,el){
+const hiking=k===1
+const rows=trails.map(([place,region])=>'<div class=trail><b>'+place+'</b><span>'+region+'</span></div>').join('')
+modal(el,'About Me / '+(hiking?'02':'03')+' of 03','<h2>'+data[3][k][0]+'</h2><div class=gallery id=albumView></div>'+(hiking?rows:'')+'<div class="bar bottom"><button onclick="openCard('+(k-1)+',this)">← '+data[3][k-1][0]+'</button><button onclick="openCard('+(k+1)+',this)">'+data[3][(k+1)%3][0]+' →</button></div>')
+drawAlbum(k,0)}
+function drawAlbum(k,d){
+const arr=photos[k],count=arr.length
+photoIndex[k]=count?(photoIndex[k]+d+count)%count:0
+const ix=photoIndex[k],target=document.getElementById('albumView')
+target.innerHTML=(count?'<img src="'+arr[ix]+'" alt="'+data[3][k][0]+' photo '+(ix+1)+'">':'')+(count>1?'<div class=bar><button aria-label="Previous photo" onclick="drawAlbum('+k+',-1)">←</button><span>'+(ix+1)+' / '+count+'</span><button aria-label="Next photo" onclick="drawAlbum('+k+',1)">→</button></div>':'')+'<p class=hint>Preview your pictures here until you reload. They stay on this device.</p><button onclick="this.nextElementSibling.click()">＋ Preview photos</button><input hidden type=file accept="image/*" multiple>'
+target.querySelector('input').onchange=e=>{const start=arr.length;for(const file of e.target.files)if(file.type.startsWith('image/'))arr.push(URL.createObjectURL(file));if(arr.length>start){photoIndex[k]=start;drawAlbum(k,0)}}}
+function queue(el){modal(el,'On repeat · Sample picks','<h2>Waiting music</h2><p>Open a track in Spotify search.</p>'+[['Passionfruit','Drake'],['No Pole','Don Toliver'],['Jungle','Drake']].map(([s,a])=>'<a class=item target=_blank rel=noopener href="https://open.spotify.com/search/'+encodeURIComponent(a+' '+s)+'"><span>'+s+'<em>'+a+'</em></span>↗</a>').join(''))}
+box.onclick=e=>{if(e.target===box){let r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}}
+const statusText=document.getElementById('statusline'),home=statusText.textContent,places=list
+let busy=false,seq=0
+function showPad(title,content,back){
+pad.innerHTML='<div class=bar><small>Q31 · '+(back?'Now at '+hood[n]:'Queens local')+'</small><button onclick="pad.close()" aria-label="Close">✕</button></div><h2>'+title+'</h2>'+content+(back?'<button class="pill bottom" onclick="choose()">← All stops</button>':'')
+if(!pad.open)pad.showModal();pad.scrollTop=0}
+const colors=['#e8b774','#8cc9ae','#dfa1bc','#e79775','#94bad8']
+const shade=['#995c43','#397b73','#874d70','#954938','#405982']
+const hours=['Sunrise','Midday','Dusk','Sunset','Midnight']
+const art=i=>(i?'stop'+i:'queens')+'.webp'
+function theme(i){
+document.body.style.setProperty('--tone',colors[i])
+document.body.style.setProperty('--deep',shade[i])
+}
+theme(0)
+function choose(){
+if(busy)return
+showPad('Where to?',places.map((s,i)=>'<button class="item dest" style="--t:'+colors[i]+'" onclick="ride('+i+')"><span class=thumb data-stop="'+i+'" style="background-image:url('+art(i)+')"><b>0'+(i+1)+'</b></span><span>'+s+'<em>'+hood[i]+'</em></span><span>'+(i===n?'Here':'→')+'</span></button>').join(''),false)}
+const hood=['Hillside Ave & 179th St','Flushing Meadows – Unisphere','Flushing – Main St','Jackson Heights – 74th St','Long Island City – Gantry Plaza']
+const boards=['HILLSIDE AV / 179 ST','UNISPHERE','FLUSHING / MAIN ST','JACKSON HTS / 74 ST','LIC / GANTRY PLAZA']
+const [_,jobs,projects,courses,hobbies]=data
+data[3]=[['Coursework','Georgia Tech · Class of 2028','','Mathematics and Computing','Currently taking','CS 4641 · Machine Learning<br>CS 3510 · Design and Analysis of Algorithms<br>MATH 3406 · A Second Course in Linear Algebra',...courses.flatMap(c=>[c[0],c[1]+'. '+c[5]])],...hobbies]
+data[1]=jobs
+const links=[['Email me','Ralam32@gatech.edu','mailto:Ralam32@gatech.edu'],['LinkedIn','Rakibul Alam','https://www.linkedin.com/in/rakibula/'],['GitHub','Rakibula31','https://github.com/Rakibula31'],['Résumé','View PDF','Rakibul-Alam.pdf']]
+const bio="I grew up off Hillside Ave in Queens. I’m in Atlanta now studying math and computing at Georgia Tech. I play basketball and pickleball, and I’ll happily get up before sunrise for a hike with a good view."
+function panel(i){
+const content=i===4?links.map(([name,sub,url])=>'<a class=item target="_blank" rel="noopener" href="'+url+'"><span>'+name+'<em>'+sub+'</em></span><span>↗</span></a>').join(''):data[i].map(([title,sub],k)=>'<button class=item onclick="openCard('+k+',this)"><span>'+title+'<em>'+sub+'</em></span><span>↗</span></button>').join('')
+showPad(list[i],(i===3?'<p class=bio>'+bio+'</p>':'')+content,true)}
+paint(street,0);const street2=street.cloneNode();street2.hidden=true;street2.id='other';street.after(street2)
+function paint(el,i){
+el.dataset.stop=i;el.style.backgroundPosition=['14% center','18% center','89% center','40% center','20% center'][i]
+el.style.backgroundSize=(innerWidth<=innerHeight?'auto ':'100% ')+[90.5,98,98,94,99][i]+'%';el.style.backgroundPositionY='top';el.style.backgroundColor=['#36373b','#253546','#390943','#132c31','#051937'][i]
+el.style.backgroundImage='url('+art(i)+')'}
+
+window.addEventListener('resize',()=>{for(const el of [street,street2])paint(el,+el.dataset.stop)});for(let i=1;i<=4;i++){let img=new Image;img.src='stop'+i+'.webp'}
+const riderBody=kid.firstElementChild.cloneNode(true);riderBody.querySelector('ellipse').remove();riderBody.querySelector('#eyes').removeAttribute('id')
+riderBody.setAttribute('width',106);riderBody.setAttribute('height',182);riderBody.style.cssText='width:106px;height:182px;stroke-width:4'
+rider.append(riderBody)
+const feet=[...kid.querySelectorAll('.leg')],wheels=[...document.querySelectorAll('.tire')]
+function resetFeet(){feet.forEach(f=>f.removeAttribute('transform'))}
+function land(i){
+seq++;busy=false;n=i;document.body.classList.remove('riding');skip.hidden=true;bus.style.visibility='hidden';kid.style.opacity=1;kid.style.translate='';kid.style.scale='';kid.firstElementChild.style.transform='';tablet.disabled=false;resetFeet()
+cabin.hidden=true;statusline.style.opacity=1;bus.style.transform='';bus.style.transformOrigin='';bus.style.filter='';street.style.visibility='';street.style.transform='';street2.hidden=true;paint(street,i);shelter.style.opacity=tablet.style.opacity=1
+shelter.style.translate=tablet.style.translate='';bus.firstElementChild.style.transform=''
+sign.textContent='Q31 • '+boards[i];statusText.textContent=i?hood[i]+' · '+places[i]:home
+theme(i)
+document.querySelector('#intro h1').textContent=i?places[i]:'Rakibul Alam'
+statusText.textContent=i?hood[i]:home
+openHere.hidden=!i
+openHere.textContent='Open '+places[i]+' ↗'
+onward.textContent=i===4?'Ride home ↻':'Next · '+places[i+1]+' →'
+}
+function ride(i){
+pad.close();if(busy)return;if(i===n){if(i)panel(i);return}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return land(i)
+let id=++seq;busy=true;document.body.classList.add('riding');skip.hidden=false;skip.onclick=()=>land(i);tablet.disabled=true
+statusText.textContent='Next stop • '+hood[i]+' / '+places[i];led.textContent='Q31  '+boards[i]
+bus.style.visibility='visible';paint(street2,i);street2.hidden=false
+fromView.style.backgroundImage='url('+art(n)+')'
+toView.style.backgroundImage='url('+art(i)+')'
+destination.innerHTML='<small>Q31 &nbsp; • &nbsp; NEXT STOP</small>'+boards[i]
+let switched=false,start=performance.now()
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x)
+function frame(now){
+if(id!==seq)return
+let t=now-start,p=(at,len)=>clamp((t-at)/len),smooth=(at,len)=>ease(p(at,len))
+let rect=world.getBoundingClientRect(),w=bus.offsetWidth,u=w/72,px=w/800
+const travel=smooth(2510,2500)
+const enter=Math.pow(1-p(0,1000),2.2),exit=Math.pow(p(6260,1050),2.3)
+const old=travel<.5
+const shift=rect.width*(1.65*exit-1.35*enter)+u*8*Math.sin(Math.PI*travel)
+const kneel=smooth(790,250)-smooth(2330,300)+smooth(4590,270)-smooth(6120,210)
+const zoom=smooth(2330,535)-smooth(4570,530)
+const dissolve=t>=2850&&t<4580?1:0
+statusline.style.opacity=1-zoom
+bus.style.transformOrigin='62.125% 35%'
+bus.style.transform='translateX(-50%) scale('+(1+zoom*(Math.min(5.4,rect.height*3.05/850/(px*.638))-1))+')'
+bus.style.translate=(shift+zoom*(rect.width*.5-bus.offsetLeft-97*px-shift))+'px '+(zoom*(rect.height*.469-bus.offsetTop-98*px))+'px'
+bus.firstElementChild.style.transform='translateY('+(kneel*2*px)+'px)'
+cabin.hidden=dissolve===0
+if(dissolve>0){
+cabin.style.opacity=dissolve
+shell.style.transform='translateX(-50%) scale('+(1+.025*Math.sin(Math.PI*travel))+')'
+fromView.style.transform='translate3d('+(-travel*36)+'%,0,0)'
+toView.style.transform='translate3d('+(-travel*36)+'%,0,0)'
+toView.style.opacity=smooth(3320,820)
+nod.setAttribute('transform','rotate('+(1.6*Math.sin(t/195))+' 51 86)')
+insideEyes.setAttribute('transform','translate(0 58) scale(1 '+(1-.94*Math.sin(Math.PI*p(3790,170)))+') translate(0 -58)')
+straps.setAttribute('transform','skewX('+(3*Math.sin(t/260))+')')
+}
+street.style.visibility=old?'visible':'hidden'
+street2.style.visibility=old?'hidden':'visible'
+street.style.transform='translateX('+(-Math.min(travel,.14)*13)+'%)'
+street2.style.transform='translateX('+(Math.min(1-travel,.14)*13)+'%)'
+if(!old&&!switched){theme(i);switched=true}
+shelter.style.translate=tablet.style.translate=((old?-travel:1-travel)*rect.width*1.7)+'px'
+sign.textContent='Q31 • '+boards[old?n:i]
+let door=smooth(975,305)-smooth(2115,305)+smooth(4830,290)-smooth(5950,300)
+dleft.setAttribute('transform','translate('+(-door*63)+' 0)');dright.setAttribute('transform','translate('+(door*63)+' 0)')
+let distance=shift+travel*rect.width*2.46
+wheels.forEach((el,k)=>el.setAttribute('transform','rotate('+(distance*57.296/(41*px))+' '+(k?491:151)+' 230)'))
+let off=t>=4800
+let step=off?1-p(5130,810):p(1290,810),walk=ease(Math.min(1,step*1.21)),lift=ease(clamp((step-.62)/.38))
+let scale=1-.22*lift
+let dx=bus.offsetLeft+225*px-kid.offsetLeft,dy=5.5*u-85*px+kid.offsetHeight*.044*scale
+let phase=walk*Math.PI*4,stride=Math.sin(phase),hop=Math.abs(stride)
+kid.style.translate=dx*walk+'px '+(lift*dy-hop*u*.25)+'px'
+kid.firstElementChild.style.transform='scale('+(off&&step>.01?-1:1)*scale+','+scale+')'
+feet.forEach((el,k)=>el.setAttribute('transform','translate(0 '+(-Math.max(0,(k?-1:1)*stride)*4)+') rotate('+(stride*(k?18:-18))+' '+(k?70:38)+' 128)'))
+let aboard=t>=2100&&t<5130
+kid.style.opacity=aboard?0:1;rider.style.opacity=aboard?1:0
+let seat=smooth(2100,480)-smooth(4610,520)
+let flip=t<4800?1:-1
+let rx=625-128*seat,ry=82-17*seat+Math.sin(phase)*.7
+rider.setAttribute('transform','translate('+(rx-flip*33.81)+' '+ry+') scale('+(flip*.638)+' .638)')
+if(t>=7310){land(i);return}requestAnimationFrame(frame)}
+frame(start)}
+onkeydown=e=>{if(busy&&e.key==='Escape')landFromSkip()}
+function landFromSkip(){skip.click()}
+pad.onclick=e=>{if(e.target===pad){let r=pad.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pad.close()}}
+</script></html>
