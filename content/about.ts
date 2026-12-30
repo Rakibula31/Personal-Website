@@ -1,7 +1,6 @@
 /**
  * About Me content. To update a gallery, drop photos into public/photos/<folder>/
- * and add or edit an entry below (src is a path under /photos/). Entries without
- * a src show a labelled placeholder until a photo is added.
+ * and add or edit an entry below (src is a path under /photos/).
  */
 
 export const bio =
