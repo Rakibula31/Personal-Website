@@ -16,10 +16,10 @@ function Tube({ d, w = 12, color = HOODIE, className }: { d: string; w?: number;
   );
 }
 
-export function Kid() {
+export function Kid({ width, height, shadow = true }: { width?: number; height?: number; shadow?: boolean } = {}) {
   return (
-    <svg viewBox="0 0 106 182" aria-hidden="true" focusable="false">
-      <ellipse className="shadow" cx="54" cy="174" rx="50" ry="7" fill="#312949" opacity=".4" stroke="none" />
+    <svg viewBox="0 0 106 182" width={width} height={height} aria-hidden="true" focusable="false">
+      {shadow && <ellipse className="shadow" cx="54" cy="174" rx="50" ry="7" fill="#312949" opacity=".4" stroke="none" />}
       <g className="flip">
         {/* standing legs */}
         <g className="legs">

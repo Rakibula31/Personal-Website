@@ -1,13 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { C, Hot, Lamp, Street, WindowGrid, sceneSvg, sceneBack, type SceneProps } from "./common";
-
-const BRICK = "#b24d7a";
-const BRICK_D = "#8f3d66";
+import { C, Hot } from "./common";
 
 /** A cabinet standing on the pavement. Origin: bottom-centre. */
-function Cabinet({ x, color, title, children, label, onActivate }: {
+export function Cabinet({ x, color, title, children, label, onActivate }: {
   x: number; color: string; title: string; children: ReactNode; label: string; onActivate: (el: Element) => void;
 }) {
   return (
@@ -31,7 +28,7 @@ function Cabinet({ x, color, title, children, label, onActivate }: {
   );
 }
 
-function ToroRiseScreen() {
+export function ToroRiseScreen() {
   return (
     <g stroke="none">
       <rect width="80" height="74" fill="#12214a" />
@@ -45,7 +42,7 @@ function ToroRiseScreen() {
   );
 }
 
-function PlatformerScreen() {
+export function PlatformerScreen() {
   return (
     <g stroke="none">
       <rect width="80" height="74" fill="#79c7ff" />
@@ -63,7 +60,7 @@ function PlatformerScreen() {
   );
 }
 
-function AlgebraScreen() {
+export function AlgebraScreen() {
   return (
     <g stroke="none">
       <rect width="80" height="74" fill="#2f5a4a" />
@@ -97,72 +94,50 @@ function Invader({ x, y, c }: { x: number; y: number; c: string }) {
   return <g transform={`translate(${x} ${y})`} stroke="none" fill={c}>{px.map(([a, b]) => <rect key={`${a}${b}`} x={a * 4} y={b * 4} width="4" height="4" />)}</g>;
 }
 
-export function ArcadeBack({ onHotspot }: SceneProps) {
-  const card = (k: number) => (el: Element) => onHotspot({ kind: "card", k }, el);
+/** The inside of the arcade: the three project cabinets (with their animated screens) and a claw machine. */
+export function ArcadeInterior({ onCard }: { onCard: (k: number, el: Element) => void }) {
+  const tiles = Array.from({ length: 30 }, (_, i) => i);
   return (
-    <svg {...sceneBack}>
-      {/* far shops */}
-      <path d="M0 725V470H470V725Z" fill="#8f6bc4" />
-      <path d="M0 470H470V452H0Z" fill={C.trim} />
-      <path d="M90 452V424M190 452V424" strokeWidth="6" />
-      <rect x="50" y="378" width="180" height="48" rx="8" fill="#1b1933" />
-      <text x="140" y="413" textAnchor="middle" fill="#6ee0ff" stroke="none" fontSize="28" fontWeight="900" letterSpacing="3" className="neon">NOODLES</text>
-      <path d="M30 596H250L260 640H20Z" fill="#3ec2b0" />
-      <path d="M60 596L52 640M100 596L96 640M140 596L140 640M180 596L184 640M220 596L228 640" stroke={C.ink} strokeWidth="3" />
-      <rect x="40" y="640" width="200" height="85" fill="#ffe9a0" />
-      <WindowGrid x={290} y={500} cols={4} rows={2} w={26} h={30} gx={16} gy={50} seed={61} lit={0.7} litColor={C.win} />
-
-      {/* the arcade itself */}
-      <path d="M470 725V318Q470 300 488 300H1190Q1208 300 1208 318V725Z" fill={BRICK} />
-      <path d="M470 300H1208V278H470Z" fill={C.trim} />
-      <path d="M470 725V318" stroke={BRICK_D} strokeWidth="0" />
+    <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" fill="none" stroke={C.ink} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" role="group" aria-label="Inside the arcade: tab to a machine to read about a project">
+      <defs>
+        <linearGradient id="arc-wall" x2="0" y2="1"><stop stopColor="#4a2a86" /><stop offset="1" stopColor="#2b1856" /></linearGradient>
+      </defs>
+      <rect width="1672" height="941" fill="url(#arc-wall)" stroke="none" />
+      {/* ceiling strip lights */}
+      {[260, 836, 1412].map((x) => (
+        <g key={x}><rect x={x - 150} y="40" width="300" height="20" rx="10" fill="#ffedb8" /><path d={`M${x - 150} 62H${x + 150}L${x + 230} 300H${x - 230}Z`} fill="#ffedb8" opacity=".07" stroke="none" /></g>
+      ))}
+      {/* back wall */}
+      <path d="M0 640H1672" strokeWidth="8" stroke="#1b1933" />
+      <path d="M0 300H1672" stroke="#6d3fb8" strokeWidth="10" />
       <Sign />
-      <Invader x={512} y={350} c="#6ee0ff" />
-      <Invader x={1110} y={350} c="#ffd466" />
-      <WindowGrid x={520} y={470} cols={2} rows={1} w={50} h={30} gx={24} seed={72} lit={1} litColor="#ffb3e6" />
-      <WindowGrid x={1050} y={470} cols={2} rows={1} w={50} h={30} gx={24} seed={73} lit={1} litColor="#9de8ff" />
-      <rect x="520" y="540" width="560" height="185" rx="10" fill="#1b1933" strokeWidth="5" />
-      <g stroke="none">
-        {[560, 650, 740, 830, 920, 1010].map((x, i) => (
-          <g key={x}><rect x={x} y="580" width="56" height="100" rx="6" fill={["#ff7ad9", "#6ee0ff", "#ffd466"][i % 3]} opacity=".55" className="screen" style={{ animationDelay: `${i * 0.4}s` }} /></g>
-        ))}
+      <Invader x={150} y={420} c="#6ee0ff" /><Invader x={1480} y={420} c="#ffd466" /><Invader x={150} y={520} c="#ff7ad9" /><Invader x={1480} y={520} c="#6ee0ff" />
+      {/* floor */}
+      <rect y="640" width="1672" height="301" fill="#241442" stroke="none" />
+      {tiles.map((i) => <path key={i} d={`M${i * 120 - 300} 941L${i * 56 + 300} 640`} stroke="#5a37a0" strokeWidth="2" opacity=".5" />)}
+      <path d="M0 740H1672M0 850H1672" stroke="#5a37a0" strokeWidth="2" opacity=".5" />
+      <ellipse cx="836" cy="800" rx="640" ry="40" fill="#ff7ad9" opacity=".12" stroke="none" className="glow-pulse" />
+      <g transform="translate(836 915) scale(1.6) translate(-836 -770)">
+        <Cabinet x={520} color="#d05d64" title="TORORISE" label="ToroRise" onActivate={(el) => onCard(0, el)}><ToroRiseScreen /></Cabinet>
+        <Cabinet x={836} color="#3b5ea8" title="PLATFORMER" label="2D Platformer" onActivate={(el) => onCard(1, el)}><PlatformerScreen /></Cabinet>
+        <Cabinet x={1152} color="#449788" title="ALGEBRA" label="Algebra for Growers" onActivate={(el) => onCard(2, el)}><AlgebraScreen /></Cabinet>
+        {/* claw machine and change machine: scenery */}
+        <g transform="translate(1316 770)">
+          <ellipse cx="0" cy="0" rx="70" ry="8" fill="#16133a" opacity=".4" stroke="none" />
+          <rect x="-56" y="-220" width="112" height="220" rx="10" fill="#6592df" />
+          <rect x="-44" y="-200" width="88" height="110" rx="8" fill="#12214a" />
+          <path d="M0 -200V-160M-10 -150L0 -160L10 -150" strokeWidth="4" className="claw" />
+          <circle cx="-22" cy="-108" r="9" fill="#ffd466" strokeWidth="3" /><circle cx="6" cy="-104" r="9" fill="#ff7ad9" strokeWidth="3" /><circle cx="30" cy="-110" r="9" fill="#6ee0ff" strokeWidth="3" />
+          <rect x="-30" y="-70" width="60" height="30" rx="6" fill="#2a2752" />
+        </g>
+        <g transform="translate(356 770)">
+          <ellipse cx="0" cy="0" rx="60" ry="8" fill="#16133a" opacity=".4" stroke="none" />
+          <rect x="-46" y="-190" width="92" height="190" rx="10" fill="#8a5fd0" />
+          <rect x="-34" y="-172" width="68" height="46" rx="6" fill="#1b1933" />
+          <text y="-142" textAnchor="middle" fontSize="14" fontWeight="900" fill="#ffd466" stroke="none" className="marquee">TOKENS</text>
+          <rect x="-26" y="-106" width="52" height="12" rx="3" fill="#1b1933" /><rect x="-26" y="-70" width="52" height="40" rx="6" fill="#2a2752" />
+        </g>
       </g>
-      <rect x="1100" y="560" width="76" height="165" fill="#2a2752" />
-      <rect x="1108" y="568" width="60" height="157" fill="#ffd466" opacity=".4" stroke="none" />
-
-      {/* far right shop */}
-      <path d="M1208 725V500H1690V725Z" fill="#7a5bb8" />
-      <path d="M1208 500H1690V482H1208Z" fill={C.trim} />
-      <path d="M1290 482V458M1390 482V458" strokeWidth="6" />
-      <rect x="1250" y="414" width="180" height="48" rx="8" fill="#1b1933" />
-      <text x="1340" y="448" textAnchor="middle" fill="#ffd466" stroke="none" fontSize="28" fontWeight="900" letterSpacing="3" className="neon">TOKENS</text>
-      <WindowGrid x={1560} y={560} cols={2} rows={2} w={30} h={28} gx={20} gy={30} seed={81} lit={0.7} litColor={C.win} />
-
-      <Street />
-      {/* neon wash on the pavement */}
-      <ellipse cx="830" cy="748" rx="330" ry="14" fill="#ff7ad9" opacity=".25" stroke="none" className="glow-pulse" />
-      <ellipse cx="1300" cy="748" rx="180" ry="12" fill="#6ee0ff" opacity=".22" stroke="none" />
-
-      <Cabinet x={175} color="#d05d64" title="TORORISE" label="ToroRise" onActivate={card(0)}><ToroRiseScreen /></Cabinet>
-      <Cabinet x={350} color="#3b5ea8" title="PLATFORMER" label="2D Platformer" onActivate={card(1)}><PlatformerScreen /></Cabinet>
-      <Cabinet x={1330} color="#449788" title="ALGEBRA" label="Algebra for Growers" onActivate={card(2)}><AlgebraScreen /></Cabinet>
-      {/* claw machine, decorative */}
-      <g transform="translate(1480 770)">
-        <ellipse cx="0" cy="0" rx="70" ry="8" fill="#16133a" opacity=".4" stroke="none" />
-        <rect x="-56" y="-220" width="112" height="220" rx="10" fill="#6592df" />
-        <rect x="-44" y="-200" width="88" height="110" rx="8" fill="#12214a" />
-        <path d="M0 -200V-160M-10 -150L0 -160L10 -150" strokeWidth="4" className="claw" />
-        <circle cx="-22" cy="-108" r="9" fill="#ffd466" strokeWidth="3" /><circle cx="6" cy="-104" r="9" fill="#ff7ad9" strokeWidth="3" /><circle cx="30" cy="-110" r="9" fill="#6ee0ff" strokeWidth="3" />
-        <rect x="-30" y="-70" width="60" height="30" rx="6" fill="#2a2752" />
-      </g>
-    </svg>
-  );
-}
-
-export function ArcadeFront() {
-  return (
-    <svg {...sceneSvg}>
-      <Lamp x={30} y={935} h={470} />
     </svg>
   );
 }

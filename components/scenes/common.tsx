@@ -4,7 +4,13 @@ import type { ReactNode, KeyboardEvent } from "react";
 import { play } from "@/lib/sfx";
 
 /** What a clickable object in a scene should open. */
-export type Hotspot = { kind: "card"; k: number } | { kind: "panel" };
+export type Hotspot =
+  | { kind: "card"; k: number }
+  | { kind: "panel" }
+  | { kind: "arcade" }
+  | { kind: "link"; href: string; newTab?: boolean }
+  | { kind: "ride"; to: number }
+  | { kind: "bench" };
 export type SceneProps = { onHotspot: (h: Hotspot, el: Element) => void };
 
 /** Palette sampled from the original Queens illustration. */

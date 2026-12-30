@@ -13,7 +13,7 @@ const CLOUDS = [
   { y: 110, s: 0.9, dur: 290, delay: 190 },
 ];
 
-function Cloud({ y, s, dur, delay, fill }: { y: number; s: number; dur: number; delay: number; fill: string }) {
+export function Cloud({ y, s, dur, delay, fill }: { y: number; s: number; dur: number; delay: number; fill: string }) {
   return (
     <g className="cloud" style={{ animationDuration: `${dur}s`, animationDelay: `${-delay}s` }}>
       <g transform={`translate(0 ${y}) scale(${s})`} fill={fill} stroke="none">
@@ -26,7 +26,7 @@ function Cloud({ y, s, dur, delay, fill }: { y: number; s: number; dur: number; 
   );
 }
 
-function ShootingStar() {
+export function ShootingStar() {
   const pos = useRef<SVGGElement>(null);
   const star = useRef<SVGGElement>(null);
   useSchedule(() => {

@@ -76,7 +76,9 @@ function CarArt({ c }: { c: Car }) {
  * Occasional pedestrians and passing cars. `where` picks the layer: "mid" is
  * behind the character (pedestrians, far-lane cars); "front" is in front of him.
  */
-export function Traffic({ where, enabled }: { where: "mid" | "front"; enabled: boolean }) {
+export type Lanes = { ped: number; far: number; near: number };
+
+export function Traffic({ where, enabled, lanes }: { where: "mid" | "front"; enabled: boolean; lanes: Lanes }) {
   const pedRef = useRef<SVGGElement>(null);
   const carRef = useRef<SVGGElement>(null);
   const pedBusy = useRef(false);
@@ -103,14 +105,14 @@ export function Traffic({ where, enabled }: { where: "mid" | "front"; enabled: b
   useSchedule(() => {
     setPedIdx((i) => (i + 1) % PEDS.length);
     const dir = Math.random() < 0.5 ? 1 : -1;
-    move(pedRef.current, 764, dir, 20000 + Math.random() * 6000, pedBusy, 0.98);
+    move(pedRef.current, lanes.ped, dir, 20000 + Math.random() * 6000, pedBusy, 0.98);
   }, 12000, 26000, { enabled: enabled && where === "mid", first: 6000 });
 
   // Cars: far lane behind the kid (mid, driving left) and near lane in front (driving right)
   useSchedule(() => {
     setCarIdx((i) => (i + 1) % CARS.length);
-    if (where === "front") move(carRef.current, 930, 1, 7500 + Math.random() * 1500, carBusy);
-    else move(carRef.current, 872, -1, 9500 + Math.random() * 1500, carBusy, 0.85);
+    if (where === "front") move(carRef.current, lanes.near, 1, 7500 + Math.random() * 1500, carBusy);
+    else move(carRef.current, lanes.far, -1, 9500 + Math.random() * 1500, carBusy, 0.85);
   }, where === "front" ? 20000 : 28000, where === "front" ? 42000 : 55000, { enabled, first: where === "front" ? 9000 : 18000 });
 
   return (

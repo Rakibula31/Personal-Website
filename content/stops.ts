@@ -10,17 +10,13 @@ export type Entry = {
 
 export type Stop = {
   id: string;
+  /** Section name: the main heading everywhere. */
   label: string;
-  /** Short line shown in the "Where to?" menu. */
-  blurb: string;
-  /** Label on the bus shelter sign. */
-  sign: string;
-  /** Name of the place, shown on arrival. */
+  /** The real Queens location, shown as the smaller subtitle. */
   place: string;
-  /** One line shown on arrival, nudging the visitor to look around. */
-  welcome: string;
-  /** Overlay tint applied to the street at this stop. */
-  tint: string | null;
+  /** Label on the shelter's LED board and the bus's next-stop display. */
+  sign: string;
+  /** Entries for sections that open as a list of cards (About and Contact have their own content). */
   entries: Entry[];
 };
 
@@ -33,40 +29,13 @@ export const profile = {
   resume: "/Rakibul-Alam.pdf",
 };
 
-export const about = {
-  heading: "Hi, I'm Rakibul",
-  paragraphs: [
-    "I'm from Queens, New York, and I study Mathematics and Computing at Georgia Tech (May 2028).",
-    "This summer I interned at IBM on the Dependency Based Build team, and next summer I'll be a software engineering intern at Capital One. Before that I did research and TA work at the University at Buffalo.",
-    "I like building things that are fast, careful and a little bit playful. Away from the keyboard you'll find me hiking, playing pickup basketball or pickleball, or cooking dim bhuna.",
-  ],
-  facts: [
-    ["From", "Queens, New York"],
-    ["Studying", "Mathematics & Computing, Georgia Tech"],
-    ["Graduating", "May 2028"],
-    ["Next up", "Capital One, Summer 2027"],
-  ] as [string, string][],
-};
-
 export const stops: Stop[] = [
-  {
-    id: "home",
-    label: "Home",
-    blurb: "Home · Jamaica, Queens",
-    sign: "JAMAICA",
-    place: "Jamaica, Queens",
-    welcome: "Home sweet Queens. Click the kid, the pigeons, or the tablet.",
-    tint: null,
-    entries: [],
-  },
+  { id: "home", label: "Home", place: "Hillside Ave & 179th St", sign: "HILLSIDE AV / 179 ST", entries: [] },
   {
     id: "experience",
     label: "Experience",
-    blurb: "Capital One, IBM, Buffalo",
-    sign: "DOWNTOWN",
-    place: "Downtown",
-    welcome: "Take a look around. Glowing buildings open the stories inside.",
-    tint: "#ff9d4a",
+    place: "Flushing Meadows – Unisphere",
+    sign: "UNISPHERE",
     entries: [
       {
         title: "Capital One",
@@ -137,11 +106,8 @@ export const stops: Stop[] = [
   {
     id: "projects",
     label: "Projects",
-    blurb: "ToroRise, game engine, tutoring app",
-    sign: "ARCADE",
-    place: "The Arcade",
-    welcome: "Insert curiosity. Each machine is a project.",
-    tint: "#4ad6c1",
+    place: "Flushing – Main St",
+    sign: "FLUSHING / MAIN ST",
     entries: [
       {
         title: "ToroRise",
@@ -190,118 +156,12 @@ export const stops: Stop[] = [
       },
     ],
   },
-  {
-    id: "courses",
-    label: "Courses",
-    blurb: "Math & Computing at Georgia Tech",
-    sign: "GA TECH",
-    place: "Georgia Tech",
-    welcome: "Wander the quad. Signs, the tower and the notebook are clickable.",
-    tint: "#ff6fa8",
-    entries: [
-      {
-        title: "Applied Combinatorics",
-        subtitle: "Graphs, counting and generating functions",
-        meta: "Georgia Tech",
-        sections: [
-          {
-            heading: "Route planning",
-            body: "A bus network makes a good graph. Stops become vertices and connections become edges. I studied graph coloring, paths and ways to count possibilities.",
-          },
-        ],
-      },
-      {
-        title: "Computer Organization",
-        subtitle: "LC-3, C and memory",
-        meta: "Georgia Tech",
-        sections: [
-          {
-            heading: "Under the hood",
-            body: "I worked with assembly, stack frames, pointers and the way a computer represents data in memory.",
-          },
-        ],
-      },
-      {
-        title: "Data Structures & Algorithms",
-        subtitle: "Trees, graphs and search",
-        meta: "Georgia Tech",
-        sections: [
-          {
-            heading: "Finding a path",
-            body: "I studied graph traversal, shortest paths and how the choice of data structure affects running time.",
-          },
-        ],
-      },
-      {
-        title: "More coursework",
-        subtitle: "Mathematics and Computing · May 2028",
-        meta: "Georgia Tech",
-        sections: [
-          {
-            heading: "Mathematics",
-            body: "Differential Equations, Linear Algebra and Foundations of Mathematics & Computing.",
-          },
-          { heading: "Programming", body: "Object-Oriented Programming." },
-        ],
-      },
-    ],
-  },
-  {
-    id: "activities",
-    label: "Activities",
-    blurb: "Hiking, sports and cooking",
-    sign: "THE PARK",
-    place: "The Park",
-    welcome: "Off the clock. Hoops, nets, trails and a picnic table.",
-    tint: "#7bd65a",
-    entries: [
-      {
-        title: "Hiking",
-        subtitle: "From Guatemala to Yosemite",
-        meta: "Clouds Rest · Yosemite",
-        sections: [
-          {
-            heading: "A few favorite trails",
-            body: "I love hiking. My trips have taken me up Acatenango in Guatemala, across Old Rag in Virginia and out to Clouds Rest in Yosemite.",
-          },
-        ],
-      },
-      {
-        title: "Basketball",
-        subtitle: "Pickup games in Queens",
-        meta: "Basketball · Queens",
-        sections: [
-          {
-            heading: "On the court",
-            body: "I love playing pickup back home in Queens. I'm working on my conditioning so I can keep running late in a game.",
-          },
-        ],
-      },
-      {
-        title: "Pickleball",
-        subtitle: "Another reason to get outside",
-        meta: "Pickleball",
-        sections: [
-          {
-            heading: "Between games",
-            body: "I also like to fit in some pickleball when I get the chance.",
-          },
-        ],
-      },
-      {
-        title: "Cooking",
-        subtitle: "Dim bhuna, steak and more",
-        meta: "From my kitchen",
-        sections: [
-          {
-            heading: "What I cook",
-            body: "One of my go-to meals is dim bhuna with rice. I also like experimenting with the sear on a shell steak.",
-          },
-        ],
-      },
-    ],
-  },
+  { id: "about", label: "About Me", place: "Jackson Heights – 74th St", sign: "JACKSON HTS / 74 ST", entries: [] },
+  { id: "contact", label: "Contact", place: "Long Island City – Gantry Plaza", sign: "LIC / GANTRY PLAZA", entries: [] },
 ];
+
+/** Old deep links keep working: they land on About Me. */
+export const aliases: Record<string, string> = { courses: "about", activities: "about" };
 
 export const tracks = [
   { song: "Passionfruit", artist: "Drake" },
