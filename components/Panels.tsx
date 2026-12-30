@@ -4,10 +4,7 @@ import { Dialog, type Origin } from "./Dialog";
 import { Gallery } from "./Gallery";
 import { bio, categories, cooking, coursework, facts, hiking, trailLog } from "@/content/about";
 import { sceneArt } from "@/content/scenes";
-import { profile, stops, tracks, type Entry } from "@/content/stops";
-
-const spotify = (song: string, artist: string) =>
-  `https://open.spotify.com/search/${encodeURIComponent(`${artist} ${song}`)}`;
+import { profile, stops, type Entry } from "@/content/stops";
 
 const Close = ({ onClose }: { onClose: () => void }) => (
   <button className="x" onClick={onClose} aria-label="Close">✕</button>
@@ -163,29 +160,6 @@ export function AboutModal({
         <button onClick={() => onGo(k - 1)}>← {categories[(k + n - 1) % n].title}</button>
         <button onClick={() => onGo(k + 1)}>{categories[(k + 1) % n].title} →</button>
       </div>
-    </Dialog>
-  );
-}
-
-export function MusicQueue({ open, onClose, origin }: { open: boolean; onClose: () => void; origin: Origin }) {
-  return (
-    <Dialog open={open} onClose={onClose} label="Waiting music" className="dlg card" origin={origin}>
-      <div className="bar">
-        <small>On repeat · Sample picks</small>
-        <button className="x" onClick={onClose} aria-label="Close">×</button>
-      </div>
-      <h2>Waiting music</h2>
-      <p>Open a track in Spotify search.</p>
-      <ul className="list">
-        {tracks.map((t) => (
-          <li key={t.song}>
-            <a className="item" target="_blank" rel="noopener noreferrer" href={spotify(t.song, t.artist)}>
-              <span>{t.song}<em>{t.artist}</em></span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </Dialog>
   );
 }

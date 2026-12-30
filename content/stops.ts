@@ -162,9 +162,3 @@ export const stops: Stop[] = [
 
 /** Old deep links keep working: they land on About Me. */
 export const aliases: Record<string, string> = { courses: "about", activities: "about" };
-
-export const tracks = [
-  { song: "Passionfruit", artist: "Drake" },
-  { song: "No Pole", artist: "Don Toliver" },
-  { song: "Jungle", artist: "Drake" },
-];
