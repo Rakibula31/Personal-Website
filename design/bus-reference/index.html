@@ -1,0 +1,146 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Rakibul Alam — Last Bus Home</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111c23;color:#fcf7eb;font:16px Arial,sans-serif;--a:#ffce87;min-height:100svh;display:flex;flex-direction:column;padding:4vh 5vw;isolation:isolate}
+#scene,body:after{position:fixed;inset:0;z-index:-2;background:url(stop.webp) center/cover;transition:transform 1s,filter .8s,background-position 1s}
+body:after{content:"";z-index:-1;background:linear-gradient(90deg,#051019c9,transparent 75%),linear-gradient(#08162499,transparent 23%,transparent 65%,#051019ec)}
+.away #scene{transform:scale(1.09);filter:brightness(.68)}
+body:has(dialog[open]) #scene{transform:scale(1.2)}
+button,a{cursor:pointer;color:inherit;background:none;border:0;text-decoration:none;font:inherit;padding:0;transition:.25s}button:hover,a:hover,.active{color:var(--a)}header,footer,nav,.row,#music,#forward,.item,.bar{display:flex;align-items:center;gap:16px}header,footer,.item,.bar{justify-content:space-between}header,footer{font-size:14px}nav{gap:2vw}nav button{padding:12px 0;position:relative}nav button:after{content:'';position:absolute;bottom:2px;left:0;width:100%;height:2px;background:var(--a);transform:scaleX(0);transition:.3s}nav button:hover:after,.active:after{transform:scaleX(1)}
+#brand{font-weight:bold;letter-spacing:-.3px}.pill{border:1px solid #fff7;border-radius:30px;padding:11px 19px}.pill:hover{background:#ffffff15}svg{width:26px;fill:none;stroke:currentColor;stroke-width:1.6}
+main{margin:auto 0;width:min(630px,58vw);padding:6vh 0;animation:show .6s both}
+@keyframes show{from{opacity:0;transform:translateY(14px)}}
+small,.label{font:12px monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--a)}.label{display:flex;align-items:center;gap:12px}.label b{background:var(--a);padding:5px 8px;border-radius:5px;color:#152532}
+h1,h2{font:normal clamp(52px,7vw,125px)/1 Georgia;letter-spacing:-.055em;margin:22px 0}h1{white-space:nowrap}i{color:var(--a)}p{font-size:clamp(17px,1.4vw,23px);line-height:1.55;color:#edece6;margin:12px 0 28px}.cta,#arrow{border-radius:30px;background:var(--a);color:#121f26;font-weight:bold;padding:16px 23px;font-size:15px}.cta:hover,#forward:hover #arrow{transform:translateX(6px);background:#fff2d8;color:#152532}
+#music,#forward{text-align:left;line-height:1.6}#music small,#forward small{display:block;color:#d4dad9;font-size:10px}#disc{display:block;width:48px;height:48px;background:radial-gradient(circle,#15212a 4%,#e9a866 5% 26%,transparent 27%),repeating-radial-gradient(#10171c 0 2px,#30373c 3px);border-radius:50%;border:1px solid #fff6;transition:.6s}#music:hover #disc{transform:rotate(80deg) scale(1.13)}#arrow{font-size:22px;background:#ffffff15;border:1px solid #fff6;color:white;padding:4px 13px;transition:.3s}
+.item{width:100%;border-top:1px solid #fff4;padding:17px 6px;text-align:left;font-size:22px}.item:hover{padding-left:20px;background:#ffffff0d}.item span:last-child{margin-left:auto}.item em{display:block;font:14px/1.5 Arial;color:#d6dde1;margin-top:4px}.item small{font-size:11px}
+dialog{width:min(750px,94vw);max-height:89svh;background:#f5f1e7;color:#15242c;border:0;border-radius:18px;padding:clamp(20px,4vw,52px);--a:#90511a}dialog[open]{animation:zoom .45s cubic-bezier(.15,.7,.27,1)}@keyframes zoom{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.52)}}dialog::backdrop{background:#04111bb5;backdrop-filter:blur(9px)}dialog p{color:#35434a;font-size:17px;margin:6px 0 20px}dialog h2{font-size:clamp(36px,5vw,62px)}dialog .item{border-color:#18243433}dialog .item em{color:#35434a}dialog .bar{font-size:14px}#close{font-size:26px}#inside strong{display:block;margin-top:21px}.paper{background:white;box-shadow:0 5px 16px #0002;padding:12px 12px 22px;transform:rotate(-1deg);margin:22px auto;width:90%;text-align:center;font:italic 18px Georgia}.paper div{background:#e0e2da center/cover;aspect-ratio:2.2;display:grid;place-items:center;margin-bottom:15px}.paper svg{width:75px;stroke:#657570;stroke-width:1.2}.bottom{border-top:1px solid #15242c33;padding-top:18px;margin-top:26px}.bottom button{font-weight:bold}.away h1{font-size:clamp(42px,5vw,80px)}#clock{font:12px monospace;letter-spacing:1px}
+@media(max-width:820px){#brand span,#clock{display:none}main{width:85vw}nav{gap:14px}#scene{background-position:87% center}}
+@media(max-width:630px){header{flex-wrap:wrap;gap:8px}#brand span{display:inline}nav{order:3;width:100%;justify-content:space-between;gap:4px;font-size:12px}body{padding:20px 5vw}body:after{background:linear-gradient(#03111de6,transparent 35%,#06121bd9 66%,#051019)}main{width:100%;padding:32svh 0 6svh;margin-top:auto}.away main{padding:5vh 0}.away #scene{filter:brightness(.38)}h1{font-size:13vw}p{font-size:16px}.item{font-size:19px;padding:13px 0}.item em{font-size:13px}#disc{width:36px;height:36px}#music,#forward{gap:8px;font-size:13px}#arrow{font-size:17px;padding:4px 10px}.label{font-size:10px}dialog p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+:root{--ink:#22203e;--cream:#fff6da;--yellow:#ffce59}body{font-family:"Trebuchet MS",Arial,sans-serif;background:#373959;padding:0;color:var(--ink);font-weight:bold}body:after{display:none}
+#world{position:fixed;inset:0;overflow:hidden;--u:min(1vw,1.8svh);--ground:81%;background:#9895d8}
+#street{position:absolute;inset:0;background:url(queens.webp) center/100% 100%}
+header,footer{position:fixed;left:4vw;right:4vw;z-index:4;pointer-events:none}header{top:4vh}footer{bottom:4vh}header>*,footer>*{pointer-events:auto}
+.chip,#music,.pill,#skip{background:var(--cream);border:3px solid var(--ink);border-radius:17px;box-shadow:0 4px var(--ink);padding:10px 16px;color:var(--ink);font-weight:900;gap:10px}
+.chip:hover,#music:hover,.pill:hover,#skip:hover{background:var(--yellow);transform:translateY(-3px);color:var(--ink)}
+#music small{color:#514661}#disc{height:34px;width:34px}#brand b{background:var(--ink);color:var(--yellow);padding:4px 7px;border-radius:7px}
+#intro{position:absolute;text-align:center;top:12%;width:100%;pointer-events:none}
+#intro h1{font:1000 clamp(45px,7vw,11vh)/1 "Arial Rounded MT Bold","Trebuchet MS",sans-serif;letter-spacing:-.045em;color:var(--cream);-webkit-text-stroke:.075em var(--ink);paint-order:stroke fill;text-shadow:0 .065em var(--ink);margin:0 0 14px}
+#intro span{background:var(--ink);border-radius:30px;padding:7px 16px;color:var(--cream);font-size:clamp(12px,1.2vw,19px)}
+.sprite{position:absolute;bottom:calc(100% - var(--ground));transform:translateX(-50%);width:calc(var(--u)*var(--w));overflow:visible}
+.sprite svg{display:block;width:100%;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+#shelter{left:49%;--w:31}#kid{left:46%;--w:7.8;z-index:3}#kid svg{transform-origin:bottom;animation:breathe 3s infinite ease-in-out}#eyes{animation:blink 5s infinite;transform-origin:50% 30%}
+@keyframes breathe{50%{transform:scaleY(.98)}}@keyframes blink{0%,48%,52%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+#tablet{left:58%;--w:6.5;z-index:1}#tablet span{position:absolute;white-space:nowrap;left:50%;bottom:105%;transform:translateX(-50%);border-radius:12px;background:var(--yellow);border:3px solid var(--ink);padding:9px 14px;box-shadow:0 3px var(--ink);color:var(--ink);font-weight:900;font-size:clamp(13px,1.1vw,18px);animation:float 2s ease-in-out infinite}
+@keyframes float{50%{translate:0 -5px}}#tablet:hover svg{filter:drop-shadow(0 0 9px #fff9aa)}#tablet:hover span{background:white}
+#bus{--w:49;left:36%;bottom:calc(100% - var(--ground) - var(--u)*5);z-index:2;visibility:hidden}#bus svg{stroke-width:5}#door{transition:transform .26s}#bus.open #door{transform:translateX(-92px)}
+#skip{position:fixed;bottom:4vh;right:4vw;z-index:7}.riding header,.riding footer,.riding #tablet span{display:none}
+dialog{border:4px solid var(--ink);box-shadow:0 8px var(--ink);background:var(--cream);color:var(--ink);font-weight:400;--a:#7a431a}dialog h2{font:bold clamp(30px,4vw,52px)/1.05 "Trebuchet MS",sans-serif;letter-spacing:-.045em}dialog::backdrop{background:#16133285;backdrop-filter:blur(4px)}
+#pad{width:min(550px,92vw);border:12px solid var(--ink);border-radius:30px;background:#ecebff;padding:23px}
+#pad .item{background:var(--cream);border:2px solid var(--ink);box-shadow:0 3px var(--ink);border-radius:12px;padding:12px;margin:10px 0;font-weight:bold;font-size:18px}
+#pad .item:hover{transform:translateX(4px);background:var(--yellow);color:var(--ink)}#pad .item em{font-size:13px}#pad .bar button{font-weight:bold}#pad h2{margin:16px 0 20px}#pad b{background:#ffd064;padding:7px;border-radius:8px}
+@media(max-aspect-ratio:1/1){#world{--u:min(2vw,1.48svh)}#street{background-size:auto 100%}#kid{left:41%}#tablet{left:66%}#bus{left:calc(41% - var(--u)*10)}#intro{top:13%}#intro h1{font-size:12vw}#brand span{display:none}.chip,#music,.pill{font-size:12px;padding:7px 10px}header .row{gap:6px}#music small{font-size:9px}}
+@media(max-height:550px){#intro{top:9%}#intro h1{font-size:8vh}#intro span{font-size:10px}#music,.chip,.pill{padding:4px 9px;font-size:11px}#tablet span{font-size:11px;padding:4px}#brand span{display:none}}
+</style>
+<div id=world>
+<div id=street></div>
+<div id=intro><h1>Rakibul Alam</h1><span id=statusline>Software engineer · Georgia Tech · Queens, NY</span></div>
+<div id=shelter class=sprite><svg viewBox="0 0 380 268">
+<ellipse cx="191" cy="257" rx="208" ry="14" fill="#302956" opacity=".3" stroke="none"/>
+<path d="M22 256V30H344V256Z" fill="#96d6e6" fill-opacity=".84"/>
+<path d="M55 126L110 71M54 154L137 71M197 206L294 109M250 185L302 133" stroke="#fff" opacity=".5" stroke-width="9"/>
+<path d="M23 250H341M125 28V247M236 28V247" stroke-width="7"/>
+<path fill="#4675ad" d="M14 33H29V258H14ZM337 33H352V258H337Z"/>
+<path d="M6 39L20 8Q22 4 36 4H330Q344 4 348 10L362 39Z" fill="#6592df"/>
+<rect x="4" y="32" width="360" height="14" rx="5" fill="#3e5283"/>
+<rect x="43" y="48" width="278" height="39" rx="4" fill="#262343"/>
+<text id=sign x="182" y="74" fill="#ffd466" stroke="none" text-anchor="middle" font-size="20" font-family="monospace" font-weight="bold">Q31 • JAMAICA</text>
+<path d="M63 214V253M203 214V253" stroke-width="11"/>
+<rect x="40" y="174" width="190" height="34" rx="6" fill="#ed965a"/><rect x="35" y="209" width="200" height="14" rx="5" fill="#ffc477"/>
+<path d="M44 191H227"/>
+</svg></div>
+<div id=kid class=sprite><svg viewBox="0 0 106 182">
+<ellipse cx="54" cy="174" rx="50" ry="7" fill="#312949" opacity=".4" stroke="none"/>
+<path fill="#30365b" d="M28 126H79L83 165H58L54 143L50 165H24Z"/>
+<path fill="#fff6da" d="M23 161H46Q60 163 55 174H21ZM59 161H80Q96 163 92 174H58Z"/>
+<rect x="9" y="88" width="32" height="46" fill="#d37947" rx="11"/>
+<path fill="#449788" d="M39 77Q18 76 19 93L26 99L17 126Q19 134 29 133L33 130H84L82 125Q101 127 89 101Q84 82 72 80Z"/>
+<path d="M32 128L36 111M81 128L78 111M45 95L44 105M65 95L64 105M46 117H66" stroke-width="3"/>
+<path fill="#bb774f" d="M24 43Q20 89 60 89Q98 89 91 39L57 20Z"/>
+<path fill="#292133" d="M26 70Q7 62 14 45Q-2 35 16 27Q10 10 33 14Q42 -2 56 10Q80 -3 83 16Q107 19 94 39Q101 51 88 52L72 36Q62 51 49 45L51 37Q43 48 31 49Z"/>
+<path d="M16 57Q6 10 56 10Q85 10 91 35" stroke="#424965" stroke-width="7"/>
+<rect x="12" y="45" width="23" height="28" rx="10" fill="#878faf"/>
+<g id=eyes stroke-width="6"><path d="M54 56V60M81 55V59"/></g><path d="M62 72Q68 76 74 71" stroke-width="3"/>
+</svg></div>
+<button id=tablet class=sprite onclick="choose()"><span>Tap for stops ↓</span><svg viewBox="0 0 90 160"><path d="M39 72H52V147H39Z" fill="#636686"/><rect x="22" y="145" width="49" height="10" rx="4" fill="#414761"/><rect x="4" y="5" width="82" height="98" rx="12" fill="#373753"/><rect x="11" y="12" width="68" height="80" rx="6" fill="#fffadc"/><path d="M24 28H48V52H65V77" stroke="#e67049" stroke-width="6"/><g fill="#ffcf6d"><circle cx="24" cy="28" r="6"/><circle cx="48" cy="52" r="6"/><circle cx="65" cy="77" r="6"/></g></svg></button>
+<div id=bus class=sprite><svg viewBox="0 0 600 263">
+<ellipse cx="298" cy="244" rx="295" ry="14" fill="#221939" stroke="none" opacity=".5"/>
+<rect x="94" y="5" width="280" height="28" rx="12" fill="#94a1c2"/>
+<path d="M9 204V43Q9 19 31 19H548Q569 19 576 46L591 123V209Q591 224 570 224H25Q9 224 9 204Z" fill="#fff7d9"/>
+<path d="M10 137H590V194H10Z" fill="#487edd"/><path d="M10 143H590" stroke="#ffbd4d" stroke-width="12"/>
+<path fill="#373752" d="M10 48H576L591 127H10Z"/>
+<g fill="#9bd5ec"><rect x="24" y="55" width="85" height="64" rx="7"/><rect x="116" y="55" width="85" height="64" rx="7"/><rect x="208" y="55" width="85" height="64" rx="7"/><rect x="300" y="55" width="90" height="64" rx="7"/><path d="M530 55H573L586 119H530Z"/></g>
+<path stroke="white" opacity=".6" d="M40 97L67 70M147 91L170 68M233 104L262 75M326 94L351 69"/>
+<rect x="418" y="47" width="103" height="177" fill="#343752"/>
+<rect x="425" y="55" width="90" height="161" fill="#f6b95e"/>
+<g id=door><rect x="423" y="52" width="94" height="166" fill="#394b69"/><path fill="#8ebad9" d="M430 60H465V200H430ZM475 60H510V200H475Z"/></g>
+<text x="211" y="184" font-size="30" font-weight="bold" fill="white" stroke="none">Q31</text>
+<g fill="#22203e"><circle cx="119" cy="220" r="38"/><circle cx="363" cy="220" r="38"/></g><g fill="#adb9d4"><circle cx="119" cy="220" r="21"/><circle cx="363" cy="220" r="21"/></g>
+<rect x="550" y="165" width="39" height="18" fill="#ffea80" rx="6"/><rect x="10" y="158" width="18" height="25" fill="#fd705f"/>
+</svg></div></div>
+<header><button id=brand class="chip row" onclick="choose()"><b>Q31</b><span>Last Bus Home</span></button><div class=row><a class=pill href="Rakibul-Alam.pdf" target=_blank>Résumé ↗</a><button class=chip onclick="choose()">Stops ☰</button></div></header>
+<footer><button id=music onclick="queue(this)"><span id=disc></span><span><small>On repeat</small>Music queue ↑</span></button><a href="mailto:Ralam32@gatech.edu" class=pill>Contact ↗</a></footer>
+<button id=skip hidden>Skip ride →</button>
+<dialog id=pad></dialog>
+<dialog id=box><div class=bar><small id=kicker></small><button id=close aria-label="Close" onclick="box.close()">×</button></div><section id=inside></section></dialog>
+<script>
+const list=['Home','Experience','Projects','Courses','Activities'],main=document.querySelector('main'),nav=document.querySelector('nav')
+let n=0
+const data=[[],[
+['Capital One','Incoming software engineering intern','Summer 2027','McLean, Virginia','Next summer','I’ll join Capital One’s Technology Internship Program as a software engineering intern.'],
+['IBM','Software engineering intern · Dependency Based Build','2026','May – August 2026 · Java, Groovy, YAML','Making build configuration faster','Teams had to hand-edit YAML files to change build options. I extended zBuilder to accept custom command-line arguments so teams could pass those changes directly.','An estimated 15 minutes saved per build','Across 350+ enterprise configurations, the change reduced manual configuration effort by 30%. It shipped in DBB 4.0.','Making results easier to inspect','I extended JSON reporting with customizable HTML reports using AnyTypeRecords. The feature improved visibility across 10,000+ builds and also shipped in DBB 4.0.','Updating COBOL documentation','I wrote scripts that identify changed code and regenerate only the relevant documentation sections, reducing AI token use.'],
+['University at Buffalo','Undergraduate researcher · Decision and Risk Lab','2025','May – July 2025 · Python, Flask, JavaScript','Exploring misinformation','I connected interactive web views to Flask services so researchers could explore how misinformation spreads across networks of 5,000+ data points.','Mapping coverage','I used Voronoi diagrams to model police response coverage near campus across five or more scenarios. I worked with two faculty members and three graduate researchers.'],
+['Computer Science TA','Teaching assistant · Python','2025','February – May 2025','Teaching debugging','I reviewed 250+ Python assignments, gave students feedback on code quality and worked through bugs with them one-on-one.','Working in teams','I mentored student project teams on collaboration and introduced data science concepts.']],
+[['ToroRise','Personal finance dashboard','Web','Next.js · React · Supabase · Clerk · Plaid','One view across accounts','I built a dashboard to track spending, credit usage and financial health across 1,000+ transactions from three or more financial institutions.','From transactions to patterns','I built AI-assisted analysis to highlight spending spikes, recurring expenses and opportunities to save across multiple months.','Behind the interface','Clerk handles authentication. I used dynamic routing and more than ten reusable components to keep the dashboard responsive.'],
+['2D Platformer','Game engine · Physics and adaptive enemies','Java','Java · Vector2D · SpriteGraphics','Building the engine','I split rendering, physics and entities into separate modules and built a custom rendering pipeline with vector math.','Enemy behavior','I combined physics and event-driven movement for the player and five or more enemy types. Decision trees let enemies respond to changing game conditions, including invincibility.'],
+['Algebra for Growers','Interactive Algebra I tutor','Python','Python · Tkinter','Separating lessons from logic','I built a desktop tutoring app with distinct modules for lesson content, application logic and session state. That lets me change what a lesson teaches without rewriting the interface.']],
+[['Applied Combinatorics','Graphs, counting and generating functions','','Georgia Tech','Route planning','A bus network makes a good graph. Stops become vertices and connections become edges. I studied graph coloring, paths and ways to count possibilities.'],['Computer Organization','LC-3, C and memory','','Georgia Tech','Under the hood','I worked with assembly, stack frames, pointers and the way a computer represents data in memory.'],['Data Structures & Algorithms','Trees, graphs and search','','Georgia Tech','Finding a path','I studied graph traversal, shortest paths and how the choice of data structure affects running time.'],['More coursework','Mathematics and Computing · May 2028','','Georgia Tech','Mathematics','Differential Equations, Linear Algebra and Foundations of Mathematics & Computing.','Programming','Object-Oriented Programming.']],
+[['Hiking','From Guatemala to Yosemite','','Clouds Rest · Yosemite','A few favorite trails','I love hiking. My trips have taken me up Acatenango in Guatemala, across Old Rag in Virginia and out to Clouds Rest in Yosemite.'],['Basketball','Pickup games in Queens','','Basketball · Queens','On the court','I love playing pickup back home in Queens. I’m working on my conditioning so I can keep running late in a game.'],['Pickleball','Another reason to get outside','','Pickleball','Between games','I also like to fit in some pickleball when I get the chance.'],['Cooking','Dim bhuna, steak and more','','From my kitchen','What I cook','One of my go-to meals is dim bhuna with rice. I also like experimenting with the sear on a shell steak.']]]
+function modal(el,title,html){
+let r=el.getBoundingClientRect();box.style.setProperty('--x',(r.x+r.width/2-innerWidth/2)+'px');box.style.setProperty('--y',(r.y+r.height/2-innerHeight/2)+'px');kicker.textContent=title;inside.innerHTML=html;if(!box.open)box.showModal();box.scrollTop=0;document.getElementById('close').focus()}
+function openCard(j,el){
+let arr=data[n],k=(j+arr.length)%arr.length,[title,sub,date,meta,...body]=arr[k]
+let frame=n===4?'<div class=paper><div><svg viewBox="0 0 80 50"><rect x="5" y="3" width="70" height="44" rx="4"/><circle cx="56" cy="16" r="6"/><path d="M6 41L29 17 46 35 55 28 74 44"/></svg></div>'+meta+'</div>':'<small>'+meta+'</small>'
+modal(el,list[n]+' / 0'+(k+1)+' of 0'+arr.length,'<h2>'+title+'</h2>'+frame+body.map((v,i)=>i%2?'<p>'+v+'</p>':'<strong>'+v+'</strong>').join('')+'<div class="bar bottom"><button onclick="openCard('+(k-1)+',this)">← Previous</button><button onclick="openCard('+(k+1)+',this)">'+arr[(k+1)%arr.length][0]+' →</button></div>')}
+function queue(el){modal(el,'On repeat · Sample picks','<h2>Waiting music</h2><p>Open a track in Spotify search.</p>'+[['Passionfruit','Drake'],['No Pole','Don Toliver'],['Jungle','Drake']].map(([s,a])=>'<a class=item target=_blank rel=noopener href="https://open.spotify.com/search/'+encodeURIComponent(a+' '+s)+'"><span>'+s+'<em>'+a+'</em></span>↗</a>').join(''))}
+box.onclick=e=>{if(e.target===box){let r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}}
+const statusText=document.getElementById('statusline'),home=statusText.textContent,places=['Jamaica','Experience','Projects','Courses','Activities']
+let busy=false,seq=0
+function showPad(title,content,back){
+pad.innerHTML='<div class=bar><small>Q31 · '+(back?'Now at '+places[n]:'Queens local')+'</small><button onclick="pad.close()" aria-label="Close">✕</button></div><h2>'+title+'</h2>'+content+(back?'<button class="pill bottom" onclick="choose()">← All stops</button>':'')
+if(!pad.open)pad.showModal();pad.scrollTop=0}
+function choose(){if(busy)return;showPad('Where to?',places.map((s,i)=>'<button class=item onclick="ride('+i+')"><b>0'+(i+1)+'</b><span>'+s+'<em>'+['Home · Jamaica, Queens','Capital One, IBM, Buffalo','ToroRise, game engine, tutoring app','Math & Computing at Georgia Tech','Hiking, sports and cooking'][i]+'</em></span><span>'+(i===n?'Here':'→')+'</span></button>').join(''),false)}
+function land(i){seq++;busy=false;n=i;document.body.classList.remove('riding');skip.hidden=true;bus.style.visibility='hidden';bus.classList.remove('open');kid.style.opacity=1;tablet.disabled=false
+for(let el of [bus,kid,street])el.getAnimations().forEach(a=>a.cancel())
+sign.textContent='Q31 • '+places[i].toUpperCase();statusText.textContent=i?'Now at '+places[i]+' · Q31':home;street.style.filter='hue-rotate('+[0,-15,18,40,-38][i]+'deg)'
+if(i)showPad(list[i],data[i].map(([title,sub],k)=>'<button class=item onclick="openCard('+k+',this)"><span>'+title+'<em>'+sub+'</em></span><span>↗</span></button>').join(''),true)}
+async function ride(i){
+pad.close();if(busy)return;if(i===n||matchMedia('(prefers-reduced-motion: reduce)').matches)return land(i)
+let id=++seq;busy=true;document.body.classList.add('riding');skip.hidden=false;skip.onclick=()=>land(i);tablet.disabled=true;statusText.textContent='Next stop • '+places[i]
+bus.style.visibility='visible'
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),move=(from,to,duration,easing)=>bus.animate([{translate:from},{translate:to}],{duration,easing,fill:'forwards'}).finished.catch(()=>{})
+await move('-120vw','0px',850,'ease-out');if(id!==seq)return
+bus.classList.add('open');await wait(270);if(id!==seq)return
+let x=bus.getBoundingClientRect(),k=kid.getBoundingClientRect(),dx=x.left+x.width*.78-k.left-k.width/2
+function walk(off){let steps=[{transform:'translateX(-50%)',opacity:1},{transform:'translate(calc(-50% + '+dx+'px),-4px)',opacity:1,offset:.6},{transform:'translate(calc(-50% + '+dx+'px),-22px) scale(.8)',opacity:0}];return kid.animate(steps,{duration:460,fill:'forwards',direction:off?'reverse':'normal'}).finished.catch(()=>{})}
+await walk(false);if(id!==seq)return;bus.classList.remove('open');await wait(280);if(id!==seq)return
+await move('0px','130vw',740,'ease-in');if(id!==seq)return
+street.animate([{transform:'translateX(0)'},{transform:'translateX(-25%) scale(1.6)',filter:'blur(8px)',offset:.5},{transform:'none'}],{duration:680});await wait(330);if(id!==seq)return
+sign.textContent='Q31 • '+places[i].toUpperCase();street.style.filter='hue-rotate('+[0,-15,18,40,-38][i]+'deg)'
+await move('-120vw','0px',740,'ease-out');if(id!==seq)return
+bus.classList.add('open');await wait(260);if(id!==seq)return;await walk(true);if(id!==seq)return
+bus.classList.remove('open');await move('0px','130vw',650,'ease-in');if(id===seq)land(i)}
+pad.onclick=e=>{if(e.target===pad){let r=pad.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pad.close()}}
+</script></html>
